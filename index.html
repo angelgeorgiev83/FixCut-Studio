@@ -57,7 +57,6 @@
     .brand-sub { font-size: 11px; color: var(--muted); }
     .top-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 
-    /* Single top workflow tab bar */
     .workflow-bar {
       max-width: 1480px; margin: 8px auto 0 auto;
       display: flex; gap: 6px; flex-wrap: wrap;
@@ -251,7 +250,6 @@
     </div>
   </div>
 
-  <!-- Single top workflow tab bar linking every stage end-to-end -->
   <div class="workflow-bar">
     <button class="wf-tab active" id="wftab-all" onclick="setWorkflowTab('all')">1. Всичко на екран</button>
     <button class="wf-tab" id="wftab-space" onclick="setWorkflowTab('space')">2. Пространство и чертеж</button>
@@ -266,10 +264,8 @@
 <main class="container">
   <div class="main-grid">
 
-    <!-- LEFT PANEL: SPACE GAUGE, MATERIALS & CABINET EDITOR -->
     <div class="left-col">
 
-      <!-- 1. ROOM / SYSTEM DIMENSIONS (GAUGE) -->
       <div class="card" id="panel-space-cfg">
         <h2><span>📏 Габарити на нишата / системата</span></h2>
         <div class="grid-3" style="margin-bottom:8px;">
@@ -286,14 +282,13 @@
         <div style="font-size:11.5px; color:var(--muted);" id="sys-usage-info"></div>
       </div>
 
-      <!-- 2. BOARDS (PDCH), BACKING (FAZER 0.3mm..10mm), SHEET SIZE & COLORS -->
       <div class="card" id="panel-mat-cfg">
         <h2><span>🪵 Плоскости, Фазер и Размер на листа</span></h2>
         <div class="grid-3" style="margin-bottom:8px;">
           <label class="field">Дебелина ПДЧ (мм)
             <select id="cfg-thick" onchange="updateCfg('boardThick', this.value)">
               <option value="16">16 мм</option>
-              <option value="18">18 мм</option>
+              <option value="18" selected>18 мм</option>
               <option value="19">19 мм</option>
               <option value="22">22 мм</option>
               <option value="25">25 мм</option>
@@ -360,7 +355,6 @@
         </label>
       </div>
 
-      <!-- 3. CABINET / MODULE CREATOR & EDITOR -->
       <div class="card" id="panel-cab-editor">
         <h2>
           <span>🗄️ Модул / Шкаф</span>
@@ -451,9 +445,7 @@
       </div>
     </div>
 
-    <!-- RIGHT PANEL: DRAWING / 3D PREVIEW, PARTS + EDGE CALCULATOR, SHEET CUTLIST & QUOTE -->
     <div>
-      <!-- SECTION A: CAD DRAWING & 3D PREVIEW -->
       <div class="card" id="sec-drawing">
         <div class="view-bar">
           <span style="font-weight:800; font-size:14.5px;">📐 Чертеж и 3D Preview</span>
@@ -472,7 +464,6 @@
         <div class="kpi-strip" id="cab-kpis"></div>
       </div>
 
-      <!-- SECTION B: PARTS LIST + EDGE CALCULATOR (1, 2, 3, 4 SIDES; 1MM / 2MM) -->
       <div class="card" id="sec-parts">
         <h2>
           <span>📋 Детайли и кантиране (1 мм / 2 мм • 1–4 страни)</span>
@@ -488,7 +479,6 @@
           </div>
         </h2>
 
-        <!-- Add custom part (PDCH or Fazer) -->
         <div style="display:grid; grid-template-columns: 1.3fr 1fr 0.9fr 0.75fr 0.75fr 0.55fr auto; gap:6px; background:var(--bg); padding:8px; border-radius:10px; border:1px solid var(--border); margin-bottom:8px; align-items:end;">
           <label class="field">Нов детайл по размер
             <input type="text" id="cp-name" placeholder="напр. Бленда / Рафт / Фазер" />
@@ -535,7 +525,6 @@
         </div>
       </div>
 
-      <!-- SECTION C: SHEET CUTLIST (SHOWING SHEET SIZE & BOARDS) -->
       <div class="card" id="sec-cutlist">
         <h2>
           <span>✂️ Разкрой на листове</span>
@@ -544,7 +533,6 @@
         <div id="cutlist-sheets"></div>
       </div>
 
-      <!-- SECTION D: HARDWARE & OFFER -->
       <div class="card" id="sec-quote">
         <h2>
           <span>🔩 Обков и оферта (€)</span>
@@ -577,7 +565,6 @@ function showToast(msg) {
   window._t = setTimeout(() => el.classList.remove('show'), 2200);
 }
 
-// Starts with a blank project so the user places their first cabinet themselves
 function defaultState() {
   return {
     workflowTab: 'all',
@@ -660,7 +647,6 @@ function getPartEdges(partKey, defEdgeObj) {
   return state.edgeOverrides[partKey] || defEdgeObj;
 }
 
-// Cycle edge thickness on a single side: 0 (none) -> 1 (1mm) -> 2 (2mm) -> 0
 function cyclePartEdge(partKey, side, defJsonEncoded) {
   const def = JSON.parse(decodeURIComponent(defJsonEncoded));
   const cur = Object.assign({}, state.edgeOverrides[partKey] || def);
@@ -703,18 +689,14 @@ function buildCabinetParts(cab, thick, hdfThick) {
     });
   };
 
-  // Sides (default 1mm on front edge)
   pushP('side', 'Страница', 'pdch', sideH, D, 2, { l1: 1, l2: 0, w1: 0, w2: 0 });
-  // Bottom
   pushP('bot', 'Дъно', 'pdch', innerW, D, 1, { l1: 1, l2: 0, w1: 0, w2: 0 });
-  // Top
   pushP('top', 'Таван', 'pdch', innerW, D, 1, { l1: 1, l2: 0, w1: 0, w2: 0 });
 
   if (shelves > 0) {
     pushP('shelf', 'Рафт', 'pdch', Math.max(40, innerW - 4), Math.max(40, innerD - 20), shelves, { l1: 1, l2: 0, w1: 0, w2: 0 });
   }
 
-  // Doors (4 sides edged with 2mm by default)
   if (doors > 0) {
     const gap = 3;
     const doorW = Math.max(60, Math.round((W - gap * (doors + 1)) / doors));
@@ -722,7 +704,6 @@ function buildCabinetParts(cab, thick, hdfThick) {
     pushP('door', 'Вратичка', 'pdch', doorH, doorW, doors, { l1: 2, l2: 2, w1: 2, w2: 2 });
   }
 
-  // Drawer fronts (4 sides edged with 2mm by default)
   if (drawers > 0) {
     const gap = 3;
     const drW = Math.max(60, W - gap * 2);
@@ -730,7 +711,6 @@ function buildCabinetParts(cab, thick, hdfThick) {
     pushP('dr_front', 'Чекмедже лице', 'pdch', drH, drW, drawers, { l1: 2, l2: 2, w1: 2, w2: 2 });
   }
 
-  // Backing (Fazer / HDF)
   if (cab.hasBack) {
     pushP('hdf_back', `Гръб фазер (${hdfThick} мм)`, 'hdf', Math.max(50, H - 6), Math.max(50, W - 6), 1, { l1: 0, l2: 0, w1: 0, w2: 0 });
   }
@@ -785,7 +765,6 @@ function getUnassignedCustomParts() {
   return (state.customParts || []).filter(cp => !cp.cabId || !validIds.has(cp.cabId)).map(mapCustomPartToObj);
 }
 
-// 2D shelf cutlist packer
 function packSheets(partsList, cfg) {
   const S_L = Math.max(500, num(cfg.sheetL, 2800));
   const S_W = Math.max(500, num(cfg.sheetW, 2070));
@@ -851,7 +830,6 @@ function renderCadDrawing() {
   const view = state.drawView || 'front';
   const sysW = Math.max(400, num(state.system.maxW, 3200));
   const ceilH = Math.max(500, num(state.system.ceilingH, 2550));
-  const sysD = Math.max(200, num(state.system.maxD, 600));
   const colBody = state.config.colBody || '#d97706';
   const colDoor = state.config.colDoor || '#38bdf8';
 
@@ -865,7 +843,6 @@ function renderCadDrawing() {
     return;
   }
 
-  // Lineup view inside the room/system frame (showing ceiling line and freedom of height)
   if (view === 'lineup') {
     const scale = Math.min(740 / sysW, 320 / ceilH);
     const boxW = sysW * scale;
@@ -900,7 +877,6 @@ function renderCadDrawing() {
     return;
   }
 
-  // 3D Isometric Preview with user colors
   if (view === '3d') {
     const curC = cab || state.cabinets[0];
     const W = num(curC.width, 600);
@@ -916,12 +892,8 @@ function renderCadDrawing() {
 
     let g = `<rect x="0" y="0" width="860" height="420" fill="#0b1120" rx="10" />`;
     g += `<text x="16" y="22" fill="#c084fc" font-size="12.5" font-weight="800">3D PREVIEW — ${escHtml(curC.name)} (Ш:${W} × В:${H} × Д:${D} мм)</text>`;
-
-    // Top 3D face
     g += `<polygon points="${fx},${fy} ${fx + dx},${fy - dy} ${fx + dx + bw},${fy - dy} ${fx + bw},${fy}" fill="${colBody}" fill-opacity="0.72" stroke="#f8fafc" stroke-width="1.2" />`;
-    // Right 3D side face
     g += `<polygon points="${fx + bw},${fy} ${fx + dx + bw},${fy - dy} ${fx + dx + bw},${fy - dy + bh} ${fx + bw},${fy + bh}" fill="${colBody}" fill-opacity="0.45" stroke="#cbd5e1" stroke-width="1.2" />`;
-    // Front face
     g += `<rect x="${fx}" y="${fy}" width="${bw}" height="${bh}" fill="${colBody}" fill-opacity="0.25" stroke="#f59e0b" stroke-width="1.8" />`;
 
     const doors = Math.max(0, Math.floor(num(curC.doors, 0)));
@@ -935,7 +907,6 @@ function renderCadDrawing() {
     return;
   }
 
-  // Standard 2D Front / Side / Top view of active cabinet
   const curC = cab || state.cabinets[0];
   const thick = num(state.config.boardThick, 18);
   const W = num(curC.width, 600);
@@ -1151,7 +1122,6 @@ function renderAll() {
     `;
   }).join('') : `<tr><td colspan="10" style="text-align:center;color:var(--muted);padding:14px;">Няма въведени детайли. Добави шкаф или свободен детайл.</td></tr>`;
 
-  // Cutlist sheets
   const S_L = Math.max(500, num(state.config.sheetL, 2800));
   const S_W = Math.max(500, num(state.config.sheetW, 2070));
   const packPdch = packSheets(scopedParts.filter(p => p.mat === 'pdch'), state.config);
@@ -1193,7 +1163,6 @@ function renderAll() {
   document.getElementById('cutlist-sheets').innerHTML = sheetsHtml ||
     `<div style="text-align:center;color:var(--muted);padding:16px;">Няма детайли за разкрояване върху лист ${S_L} × ${S_W} мм.</div>`;
 
-  // Offer summary
   const costSheets = round2(pdchCnt * num(state.config.sheetPrice) + hdfCnt * num(state.config.hdfPrice));
   const costEdges = round2(e1Lm * num(state.config.edge1Price) + e2Lm * num(state.config.edge2Price));
   const costCut = round2((pdchCnt + hdfCnt) * num(state.config.cutServicePerSheet));
@@ -1457,17 +1426,6 @@ if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js?v=3.0').then(reg => reg.update().catch(() => {})).catch(() => {});
   });
-}
-
-function makeIcon(size, filename) {
-  const img = Image.new("RGBA", (size, size), (15, 23, 42, 255));
-  const draw = ImageDraw.Draw(img);
-  const pad = Math.floor(size * 0.08);
-  const r = Math.floor(size * 0.20);
-  draw.rounded_rectangle([pad, pad, size - pad, size - pad], radius=r, fill=(30, 41, 59, 255), outline=(245, 158, 11, 255), width=max(4, size // 42));
-  const font = ImageFont.load_default();
-  draw.text((int(size * 0.32), int(size * 0.42)), "FC v3", fill=(245, 158, 11, 255), font=font);
-  img.save(filename, "PNG");
 }
 
 loadState();
