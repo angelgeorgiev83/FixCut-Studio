@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.json?v=21" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=21" />
+  <link rel="apple-touch-icon" href="icon-192.png?v=21" />
+  <title>FixCut Studio v2.1 — Професионални мебели, разкрой, обков и оферта (€)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273549;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-dark: #d97706;
+      --green: #22c55e;
+      --blue: #38bdf8;
+      --red: #ef4444;
+      --purple: #a855f7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.42;
+      padding-bottom: 54px;
+    }
+    header.topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+    }
+    .topbar-inner {
+      max-width: 1440px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-badge {
+      width: 40px; height: 40px; border-radius: 11px;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #0f172a; font-weight: 900; font-size: 16px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-title { font-weight: 800; font-size: 16px; }
+    .brand-sub { font-size: 11.5px; color: var(--muted); }
+    .top-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 12px; border-radius: 9px; cursor: pointer; font-size: 13px; font-weight: 600;
+      transition: all .15s ease;
+    }
+    .btn:hover { filter: brightness(1.12); }
+    .btn-gold { background: var(--accent); border-color: var(--accent); color: #0f172a; font-weight: 800; }
+    .btn-green { background: #16a34a; border-color: #16a34a; color: #fff; }
+    .btn-blue { background: #0284c7; border-color: #0284c7; color: #fff; }
+    .btn-purple { background: #7c3aed; border-color: #7c3aed; color: #fff; }
+    .btn-red { background: #dc2626; border-color: #dc2626; color: #fff; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+    .btn-xs { padding: 4px 8px; font-size: 11.5px; border-radius: 7px; }
+
+    main.container { max-width: 1440px; margin: 14px auto; padding: 0 12px; }
+    .main-grid {
+      display: grid;
+      grid-template-columns: 390px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 1020px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px; margin-bottom: 14px;
+    }
+    .card h2, .card h3 {
+      margin: 0 0 10px 0; font-size: 14.5px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+
+    label.field { display: flex; flex-direction: column; gap: 4px; font-size: 11.5px; color: var(--muted); }
+    input[type="text"], input[type="number"], select {
+      background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 7px 9px; font-size: 13px; font-family: inherit; width: 100%;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--accent); }
+
+    .chk-inline {
+      display: flex; align-items: center; gap: 7px;
+      font-size: 12.5px; cursor: pointer; padding: 4px 0;
+    }
+    .chk-inline input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent); }
+
+    .preset-bar {
+      display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 10px;
+      padding-bottom: 8px; border-bottom: 1px dashed var(--border);
+    }
+    .preset-chip {
+      padding: 5px 8px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg); color: #fde68a; font-size: 11.5px; font-weight: 700;
+      cursor: pointer;
+    }
+    .preset-chip:hover { border-color: var(--accent); }
+    .preset-chip.custom-mod {
+      color: #d8b4fe; border-color: rgba(168, 85, 247, 0.5);
+    }
+
+    .cab-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px; }
+    .cab-pill {
+      padding: 6px 10px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 12px; font-weight: 700;
+      cursor: pointer; white-space: nowrap;
+    }
+    .cab-pill.active { background: var(--accent); border-color: var(--accent); color: #0f172a; }
+
+    .draw-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .draw-tab {
+      padding: 6px 11px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .draw-tab.active { background: #0284c7; border-color: #0284c7; color: #fff; }
+
+    .canvas-box {
+      background: #0b1120; border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px; display: flex; justify-content: center; align-items: center;
+      overflow-x: auto;
+    }
+    svg.cad-svg { width: 100%; max-width: 820px; height: auto; display: block; }
+
+    .kpi-strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 8px; margin-top: 10px;
+    }
+    .kpi-mini {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px;
+    }
+    .kpi-mini .lbl { font-size: 11px; color: var(--muted); }
+    .kpi-mini .val { font-size: 15.5px; font-weight: 900; margin-top: 2px; color: #fff; }
+
+    table.data-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 8px; }
+    table.data-table th, table.data-table td {
+      padding: 6px 6px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle;
+    }
+    table.data-table th { color: var(--muted); font-size: 11px; text-transform: uppercase; }
+    table.data-table th.num, table.data-table td.num { text-align: right; white-space: nowrap; }
+
+    .edge-box-group { display: inline-flex; gap: 3px; }
+    .ebtn {
+      padding: 2px 5px; border-radius: 5px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--muted); font-size: 10.5px; font-weight: 700; cursor: pointer;
+    }
+    .ebtn.on { background: rgba(245,158,11,0.22); border-color: var(--accent); color: #fde68a; }
+    .ebtn.thick2 { background: rgba(56,189,248,0.22); border-color: var(--blue); color: #7dd3fc; }
+
+    .sheet-card {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px; margin-bottom: 12px;
+    }
+    .sheet-hdr {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 6px; margin-bottom: 8px; font-size: 12.5px;
+    }
+    svg.sheet-svg { width: 100%; height: auto; display: block; background: #111827; border-radius: 8px; border: 1px solid #334155; }
+
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; background: rgba(245,158,11,0.16); color: #fcd34d;
+      border: 1px solid rgba(245,158,11,0.4);
+    }
+    .badge-hdf {
+      background: rgba(148,163,184,0.18); color: #cbd5e1; border-color: rgba(148,163,184,0.4);
+    }
+    .badge-manual {
+      background: rgba(168,85,247,0.18); color: #d8b4fe; border-color: rgba(168,85,247,0.4);
+    }
+
+    .offer-box {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.08), rgba(15, 23, 42, 0.95));
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 12px; padding: 12px;
+    }
+
+    #toast {
+      position: fixed; right: 16px; bottom: 16px; z-index: 60;
+      background: #15803d; color: #fff; border: 1px solid #4ade80;
+      padding: 9px 14px; border-radius: 10px; font-size: 13px; font-weight: 700;
+      opacity: 0; pointer-events: none; transition: opacity .2s ease;
+    }
+    #toast.show { opacity: 1; }
+
+    @media print {
+      @page { size: A4; margin: 10mm; }
+      body { background: #fff !important; color: #000 !important; padding: 0 !important; }
+      header.topbar, .left-col, .no-print, #toast { display: none !important; }
+      .main-grid { display: block !important; }
+      .card, .sheet-card, .canvas-box, .offer-box {
+        background: #fff !important; color: #000 !important;
+        border: 1px solid #cbd5e1 !important; break-inside: avoid;
+      }
+      svg.cad-svg, svg.sheet-svg { background: #fff !important; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-badge">FC</div>
+      <div>
+        <div class="brand-title">FixCut Studio <span class="badge">v2.1 Пълен пакет</span></div>
+        <div class="brand-sub">Шаблони + Свободни мебели по ваш чертеж • Детайли по модул • Разкрой ПДЧ + HDF • Обков и Оферта (€)</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn btn-sm btn-gold" onclick="addCabinet('base')">+ Нов шкаф</button>
+      <button class="btn btn-sm" onclick="refreshPwaApp()" title="Опресни приложението (данните остават запазени)">🔄</button>
+      <button class="btn btn-sm btn-purple" onclick="copyClientQuoteViber()">💜 Оферта за Viber</button>
+      <button class="btn btn-sm btn-green" onclick="exportCutlistCsv()">📊 CSV разкрой</button>
+      <button class="btn btn-sm btn-blue" onclick="window.print()">🖨️ PDF / Печат</button>
+      <button class="btn btn-sm" onclick="exportProjectJson()">💾 Запази .json</button>
+      <label class="btn btn-sm" style="cursor:pointer;">
+        📂 Отвори .json
+        <input type="file" accept=".json" style="display:none;" onchange="importProjectJson(event)" />
+      </label>
+    </div>
+  </div>
+</header>
+
+<div id="toast"></div>
+
+<main class="container">
+  <div class="main-grid">
+
+    <!-- LEFT COLUMN: PRESETS, CABINET PARAMS, MATERIALS & PRICING -->
+    <div class="left-col">
+      <div class="card">
+        <h2>
+          <span>📐 Мебелен проект и шаблони</span>
+          <button class="btn btn-xs btn-red" onclick="resetProjectDemo()" title="Нов чист проект">Нов проект</button>
+        </h2>
+
+        <div class="grid-2" style="margin-bottom:8px;">
+          <label class="field">Име на проекта / стая
+            <input type="text" id="proj-title" oninput="updateProjMeta('title', this.value)" />
+          </label>
+          <label class="field">Клиент (по желание)
+            <input type="text" id="proj-client" placeholder="Име / телефон" oninput="updateProjMeta('client', this.value)" />
+          </label>
+        </div>
+
+        <div style="font-size:11.5px; color:var(--muted); margin-bottom:4px;">⚡ Бързи шаблони с 1 клик (или Празен по ваш размер):</div>
+        <div class="preset-bar">
+          <button class="preset-chip custom-mod" onclick="addPreset('custom_free')">✏️ Празен / По мой чертеж</button>
+          <button class="preset-chip" onclick="addPreset('base_doors')">🗄️ Долен 2 врати</button>
+          <button class="preset-chip" onclick="addPreset('sink')">🚰 Шкаф мивка</button>
+          <button class="preset-chip" onclick="addPreset('drawers')">📥 С чекмеджета</button>
+          <button class="preset-chip" onclick="addPreset('wall')">⬆️ Горен шкаф</button>
+          <button class="preset-chip" onclick="addPreset('corner')">📐 Ъглов (сляп)</button>
+          <button class="preset-chip" onclick="addPreset('wardrobe')">🚪 Гардероб</button>
+          <button class="preset-chip" onclick="addPreset('open_shelf')">📚 Етажерка</button>
+        </div>
+
+        <div class="cab-tabs" id="cab-tabs"></div>
+
+        <div class="grid-2" style="margin-bottom:8px;">
+          <label class="field">Име на шкафа / мебела
+            <input type="text" id="cab-name" oninput="updateCabField('name', this.value)" />
+          </label>
+          <label class="field">Тип конструкция
+            <select id="cab-type" onchange="updateCabField('type', this.value)">
+              <option value="custom">✏️ Празен / Свободна мебел (само мои детайли)</option>
+              <option value="base">Долен шкаф (кухня / мивка)</option>
+              <option value="wall">Горен шкаф (стенен)</option>
+              <option value="tall">Висок колонен / Гардероб</option>
+              <option value="corner">Ъглов шкаф (сляпа зона)</option>
+              <option value="open">Отворена етажерка / ниша</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:8px;">
+          <label class="field">Ширина (мм)
+            <input type="number" id="cab-w" min="100" max="4000" step="1" oninput="updateCabField('width', this.value)" />
+          </label>
+          <label class="field">Височина (мм)
+            <input type="number" id="cab-h" min="100" max="3500" step="1" oninput="updateCabField('height', this.value)" />
+          </label>
+          <label class="field">Дълбочина (мм)
+            <input type="number" id="cab-d" min="100" max="2000" step="1" oninput="updateCabField('depth', this.value)" />
+          </label>
+        </div>
+
+        <div id="cab-standard-controls">
+          <div class="grid-3" style="margin-bottom:8px;">
+            <label class="field">Рафтове (бр.)
+              <input type="number" id="cab-shelves" min="0" max="20" step="1" oninput="updateCabField('shelves', this.value)" />
+            </label>
+            <label class="field">Врати (бр.)
+              <input type="number" id="cab-doors" min="0" max="8" step="1" oninput="updateCabField('doors', this.value)" />
+            </label>
+            <label class="field">Чекмеджета (бр.)
+              <input type="number" id="cab-drawers" min="0" max="12" step="1" oninput="updateCabField('drawers', this.value)" />
+            </label>
+          </div>
+
+          <div class="grid-3" style="margin-bottom:8px;">
+            <label class="field">Монтаж страници
+              <select id="cab-sideMode" onchange="updateCabField('sideMode', this.value)">
+                <option value="overlay">Между дъно и таван</option>
+                <option value="inset">От дъно до горе</option>
+              </select>
+            </label>
+            <label class="field">Крака / Цокъл (мм)
+              <input type="number" id="cab-legH" min="0" max="250" step="1" oninput="updateCabField('legH', this.value)" />
+            </label>
+            <label class="field">Брой еднакви
+              <input type="number" id="cab-qty" min="1" max="20" step="1" oninput="updateCabField('cabQty', this.value)" />
+            </label>
+          </div>
+
+          <div id="corner-blind-wrap" style="display:none; margin-bottom:8px;">
+            <label class="field">Ширина на сляпата (затворена) част на ъгъла (мм)
+              <input type="number" id="cab-blindW" min="100" max="1200" step="10" oninput="updateCabField('blindWidth', this.value)" />
+            </label>
+          </div>
+
+          <label class="chk-inline">
+            <input type="checkbox" id="cab-back" onchange="updateCabField('hasBack', this.checked)" />
+            <span>Гръб от HDF 3 мм (включва се в разкроя на HDF)</span>
+          </label>
+          <label class="chk-inline">
+            <input type="checkbox" id="cab-topBar" onchange="updateCabField('topBar', this.checked)" />
+            <span>Пълна горна плоча (иначе 2 царги при долен шкаф)</span>
+          </label>
+          <label class="chk-inline">
+            <input type="checkbox" id="cab-drawerBoxes" onchange="updateCabField('makeDrawerBoxes', this.checked)" />
+            <span>Генерирай и вътрешните кутии на чекмеджетата (ПДЧ + HDF дъно)</span>
+          </label>
+        </div>
+
+        <div id="cab-custom-hint" style="display:none; background:rgba(168,85,247,0.12); border:1px solid rgba(168,85,247,0.4); border-radius:9px; padding:8px 10px; font-size:12px; color:#e9d5ff; margin-bottom:8px;">
+          ✏️ <strong>Режим „Празен / Свободна мебел“:</strong> Този модул не добавя автоматични врати или страници. Въведете точните детайли по ваш чертеж в таблицата вдясно (зададени към този модул) и при „Копирай шкафа“ те ще се копират заедно с него!
+          <div style="margin-top:6px;">
+            <label class="field">Брой еднакви модули
+              <input type="number" id="cab-qty-custom" min="1" max="20" step="1" style="width:90px;" oninput="updateCabField('cabQty', this.value)" />
+            </label>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:6px; margin-top:10px;">
+          <button class="btn btn-sm" style="flex:1;" onclick="duplicateCabinet()">📋 Копирай шкафа (с детайлите)</button>
+          <button class="btn btn-sm btn-red" onclick="deleteActiveCabinet()">🗑️ Изтрий</button>
+        </div>
+      </div>
+
+      <!-- BOARD, HDF, EDGE & HARDWARE RATES -->
+      <div class="card">
+        <h3><span>🪵 Плочи (ПДЧ + HDF), кант и труд (€)</span></h3>
+        <div class="grid-3" style="margin-bottom:8px;">
+          <label class="field">Дебелина ПДЧ (мм)
+            <input type="number" id="cfg-thick" min="10" max="38" step="1" oninput="updateCfg('boardThick', this.value)" />
+          </label>
+          <label class="field">Лист ПДЧ Д (мм)
+            <input type="number" id="cfg-sheetL" min="1000" max="4000" step="10" oninput="updateCfg('sheetL', this.value)" />
+          </label>
+          <label class="field">Лист ПДЧ Ш (мм)
+            <input type="number" id="cfg-sheetW" min="800" max="2500" step="10" oninput="updateCfg('sheetW', this.value)" />
+          </label>
+        </div>
+        <div class="grid-3" style="margin-bottom:8px;">
+          <label class="field">Ряз (мм)
+            <input type="number" id="cfg-kerf" min="0" max="10" step="0.5" oninput="updateCfg('kerf', this.value)" />
+          </label>
+          <label class="field">Цена ПДЧ лист (€)
+            <input type="number" id="cfg-sheetPrice" min="0" step="0.5" oninput="updateCfg('sheetPrice', this.value)" />
+          </label>
+          <label class="field">Цена HDF лист (€)
+            <input type="number" id="cfg-hdfPrice" min="0" step="0.5" oninput="updateCfg('hdfPrice', this.value)" />
+          </label>
+        </div>
+        <div class="grid-3" style="margin-bottom:8px;">
+          <label class="field">Кант 0.8 мм (€/л.м)
+            <input type="number" id="cfg-edgePrice" min="0" step="0.05" oninput="updateCfg('edgePrice', this.value)" />
+          </label>
+          <label class="field">Кант 2 мм (€/л.м)
+            <input type="number" id="cfg-edge2Price" min="0" step="0.05" oninput="updateCfg('edge2Price', this.value)" />
+          </label>
+          <label class="field">Разкрой/кантиране (€/лист)
+            <input type="number" id="cfg-cutService" min="0" step="1" oninput="updateCfg('cutServicePerSheet', this.value)" />
+          </label>
+        </div>
+        <div class="grid-2" style="margin-bottom:6px;">
+          <label class="field">Сглобяване и монтаж (%)
+            <input type="number" id="cfg-laborPct" min="0" max="200" step="5" title="% над материали и обков за труд" oninput="updateCfg('laborPct', this.value)" />
+          </label>
+          <label class="field">Плот / Гръб стена (€ общо)
+            <input type="number" id="cfg-worktopEur" min="0" step="5" oninput="updateCfg('worktopEur', this.value)" />
+          </label>
+        </div>
+        <label class="chk-inline">
+          <input type="checkbox" id="cfg-rot" onchange="updateCfg('allowRotate', this.checked)" />
+          <span>Разреши завъртане на детайлите при разкрой (90°)</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN: CAD DRAWING, PARTS + CUSTOM PIECES, CUTLIST, HARDWARE & OFFER -->
+    <div>
+      <!-- 1. CAD DRAWING -->
+      <div class="card">
+        <h2>
+          <span>📐 Чертеж с размери и котировки (мм)</span>
+          <div class="draw-tabs">
+            <button class="draw-tab active" id="dtab-front" onclick="setDrawView('front')">Изглед отпред</button>
+            <button class="draw-tab" id="dtab-side" onclick="setDrawView('side')">Страничен разрез</button>
+            <button class="draw-tab" id="dtab-top" onclick="setDrawView('top')">План отгоре</button>
+            <button class="draw-tab" id="dtab-assembly" onclick="setDrawView('assembly')">Схема на реда</button>
+          </div>
+        </h2>
+        <div class="canvas-box">
+          <svg id="cad-svg" class="cad-svg" viewBox="0 0 820 430" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+        <div class="kpi-strip" id="cab-kpis"></div>
+      </div>
+
+      <!-- 2. PARTS LIST + MANUAL / CUSTOM PIECES -->
+      <div class="card">
+        <h2>
+          <span>📋 Списък с детайли (ПДЧ + HDF + Мои детайли)</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+            <select id="parts-scope" style="width:auto; padding:5px 9px; font-size:12px;" onchange="renderAll()">
+              <option value="all">Всички шкафове и детайли (общ разкрой)</option>
+              <option value="active">Само избрания шкаф</option>
+            </select>
+          </div>
+        </h2>
+
+        <!-- Quick add custom panel assigned to active cabinet or general -->
+        <div style="display:grid; grid-template-columns: 1.3fr 1.1fr 0.8fr 0.75fr 0.75fr 0.55fr auto; gap:6px; background:var(--bg); padding:8px; border-radius:10px; border:1px solid var(--border); margin-bottom:8px; align-items:end;">
+          <label class="field">Свободен детайл (по мой размер)
+            <input type="text" id="cp-name" placeholder="напр. Страница / Цокъл / Плот" />
+          </label>
+          <label class="field">Към кой шкаф?
+            <select id="cp-target-cab"></select>
+          </label>
+          <label class="field">Материал
+            <select id="cp-mat">
+              <option value="pdch">ПДЧ 18 мм</option>
+              <option value="hdf">HDF 3 мм</option>
+            </select>
+          </label>
+          <label class="field">Дължина (мм)
+            <input type="number" id="cp-len" value="800" min="30" max="4000" />
+          </label>
+          <label class="field">Ширина (мм)
+            <input type="number" id="cp-wid" value="100" min="30" max="2500" />
+          </label>
+          <label class="field">Бр.
+            <input type="number" id="cp-qty" value="1" min="1" max="50" />
+          </label>
+          <button class="btn btn-sm btn-gold" onclick="addCustomPart()">+ Детайл</button>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Шкаф / Модул</th>
+                <th>Детайл</th>
+                <th>Мат.</th>
+                <th class="num">Д (мм)</th>
+                <th class="num">Ш (мм)</th>
+                <th class="num">Бр.</th>
+                <th>Кант (клик за 0.8 / 2 мм)</th>
+                <th class="num">Кант (л.м)</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="parts-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 3. SHEET CUTLIST OPTIMIZER (PDCH + HDF) -->
+      <div class="card">
+        <h2>
+          <span>✂️ Оптимизиран разкрой на плочи (ПДЧ + HDF)</span>
+          <span id="cutlist-summary-badge" class="badge">0 листа</span>
+        </h2>
+        <div id="cutlist-sheets"></div>
+      </div>
+
+      <!-- 4. HARDWARE / FITTINGS & CLIENT QUOTE -->
+      <div class="card">
+        <h2>
+          <span>🔩 Обков, механизми и калкулация за клиент (€)</span>
+          <button class="btn btn-xs btn-green" onclick="autoCalcHardware()">🪄 Сметни обкова по шкафовете</button>
+        </h2>
+
+        <div style="display:grid; grid-template-columns: 1.8fr 0.7fr 0.8fr auto; gap:6px; background:var(--bg); padding:8px; border-radius:10px; border:1px solid var(--border); margin-bottom:8px; align-items:end;">
+          <label class="field">Добави обков / механизъм
+            <input type="text" id="hw-name" placeholder="напр. Панта с плавно прибиране / Водачи" />
+          </label>
+          <label class="field">Брой
+            <input type="number" id="hw-qty" value="2" min="1" step="1" />
+          </label>
+          <label class="field">Ед. цена (€)
+            <input type="number" id="hw-price" value="2.50" min="0" step="0.1" />
+          </label>
+          <button class="btn btn-sm btn-blue" onclick="addHardwareItem()">+ Добави</button>
+        </div>
+
+        <div style="overflow-x:auto; margin-bottom:12px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Обков / Аксесоар</th>
+                <th class="num">Брой</th>
+                <th class="num">Ед. цена (€)</th>
+                <th class="num">Общо (€)</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="hw-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="offer-box" id="offer-summary-box"></div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<div id="toast"></div>
+
+<script>
+const LS_KEY = 'fixcut_studio_v2';
+
+function uid() { return 'id_' + Math.random().toString(36).slice(2, 8); }
+function num(v, d = 0) { const n = Number(v); return Number.isFinite(n) ? n : d; }
+function round2(v) { return Math.round((num(v, 0) + Number.EPSILON) * 100) / 100; }
+function fmtEur(v) { return round2(v).toFixed(2).replace('.', ',') + ' €'; }
+function escHtml(s) { return String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(window._t);
+  window._t = setTimeout(() => el.classList.remove('show'), 2300);
+}
+
+function defaultState() {
+  return {
+    title: 'Кухня — Проект 1',
+    client: '',
+    drawView: 'front',
+    activeCabId: 'cab_1',
+    config: {
+      boardThick: 18,
+      sheetL: 2800,
+      sheetW: 2070,
+      kerf: 4,
+      sheetPrice: 68.0,
+      hdfPrice: 18.0,
+      edgePrice: 0.55,
+      edge2Price: 1.15,
+      cutServicePerSheet: 14.0,
+      laborPct: 45,
+      worktopEur: 0,
+      allowRotate: true
+    },
+    cabinets: [
+      {
+        id: 'cab_1',
+        name: 'Долен шкаф 800',
+        type: 'base',
+        width: 800,
+        height: 720,
+        depth: 560,
+        shelves: 1,
+        doors: 2,
+        drawers: 0,
+        sideMode: 'overlay',
+        legH: 100,
+        blindWidth: 400,
+        cabQty: 1,
+        hasBack: true,
+        topBar: false,
+        makeDrawerBoxes: true
+      },
+      {
+        id: 'cab_2',
+        name: 'Шкаф чекмеджета 600',
+        type: 'base',
+        width: 600,
+        height: 720,
+        depth: 560,
+        shelves: 0,
+        doors: 0,
+        drawers: 3,
+        sideMode: 'overlay',
+        legH: 100,
+        blindWidth: 400,
+        cabQty: 1,
+        hasBack: true,
+        topBar: false,
+        makeDrawerBoxes: true
+      },
+      {
+        id: 'cab_3',
+        name: 'Горен шкаф 800',
+        type: 'wall',
+        width: 800,
+        height: 720,
+        depth: 320,
+        shelves: 2,
+        doors: 2,
+        drawers: 0,
+        sideMode: 'overlay',
+        legH: 0,
+        blindWidth: 400,
+        cabQty: 1,
+        hasBack: true,
+        topBar: true,
+        makeDrawerBoxes: false
+      }
+    ],
+    customParts: [],
+    edgeOverrides: {},
+    hardware: [
+      { id: 'hw_1', name: 'Панта с плавно прибиране + пластина', qty: 8, price: 2.40 },
+      { id: 'hw_2', name: 'Водачи телескопични / тандем (чифт)', qty: 3, price: 11.50 },
+      { id: 'hw_3', name: 'Крачета регулируеми 100 мм + щипки', qty: 8, price: 0.65 },
+      { id: 'hw_4', name: 'Дръжки мебелни / кант профил', qty: 7, price: 3.20 },
+      { id: 'hw_5', name: 'Минификсове, дибли, рафтоносачи и винтове (к-т)', qty: 1, price: 18.00 }
+    ]
+  };
+}
+
+let state = defaultState();
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(LS_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      if (p && Array.isArray(p.cabinets) && p.cabinets.length) {
+        const def = defaultState();
+        state.title = p.title || def.title;
+        state.client = p.client || '';
+        state.drawView = p.drawView || 'front';
+        state.config = Object.assign(def.config, p.config || {});
+        state.cabinets = p.cabinets;
+        state.customParts = Array.isArray(p.customParts) ? p.customParts : [];
+        state.edgeOverrides = p.edgeOverrides || {};
+        state.hardware = Array.isArray(p.hardware) ? p.hardware : def.hardware;
+        state.activeCabId = p.cabinets.some(c => c.id === p.activeCabId) ? p.activeCabId : p.cabinets[0].id;
+      }
+    }
+  } catch (e) {}
+}
+
+function saveState() {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function activeCab() {
+  return state.cabinets.find(c => c.id === state.activeCabId) || state.cabinets[0];
+}
+
+// Edge mode per side: 0 = none, 1 = 0.8mm, 2 = 2.0mm
+function getPartEdges(partKey, defaultEdgeObj) {
+  return state.edgeOverrides[partKey] || defaultEdgeObj;
+}
+
+function cyclePartEdge(partKey, side, defaultEdgeJson) {
+  const def = JSON.parse(decodeURIComponent(defaultEdgeJson));
+  const cur = Object.assign({}, state.edgeOverrides[partKey] || def);
+  cur[side] = ((cur[side] || 0) + 1) % 3;
+  state.edgeOverrides[partKey] = cur;
+  renderAll();
+}
+
+function buildCabinetParts(cab, thick) {
+  const cQty = Math.max(1, Math.floor(num(cab.cabQty, 1)));
+  // If type is 'custom' (Празен / Свободна мебел), it has 0 auto-generated panels — only its attached customParts!
+  if (cab.type === 'custom') {
+    return getCustomPartsForCab(cab.id);
+  }
+
+  const W = Math.max(100, num(cab.width, 600));
+  const H = Math.max(100, num(cab.height, 720));
+  const D = Math.max(100, num(cab.depth, 560));
+  const shelves = Math.max(0, Math.floor(num(cab.shelves, 0)));
+  const doors = Math.max(0, Math.floor(num(cab.doors, 0)));
+  const drawers = Math.max(0, Math.floor(num(cab.drawers, 0)));
+  const isInset = cab.sideMode === 'inset';
+  const sideH = isInset ? H : Math.max(50, H - 2 * thick);
+  const innerW = Math.max(50, W - 2 * thick);
+  const innerD = Math.max(50, D - 10);
+  const rawParts = [];
+
+  const pushP = (code, partName, mat, len, wid, qty, defEdge) => {
+    const key = `${cab.id}_${code}`;
+    const edge = getPartEdges(key, defEdge);
+    rawParts.push({
+      key,
+      cabId: cab.id,
+      cabName: cQty > 1 ? `${cab.name} (×${cQty})` : cab.name,
+      partName,
+      mat,
+      len: Math.round(len),
+      wid: Math.round(wid),
+      qty: qty * cQty,
+      edge,
+      defEdge
+    });
+  };
+
+  // 2 Sides
+  pushP('side', 'Страница', 'pdch', sideH, D, 2, { l1: 1, l2: 0, w1: isInset ? 1 : 0, w2: isInset ? 1 : 0 });
+  // Bottom
+  pushP('bot', 'Дъно', 'pdch', innerW, D, 1, { l1: 1, l2: 0, w1: 0, w2: 0 });
+
+  // Top or rails
+  if (cab.topBar || cab.type === 'wall' || cab.type === 'tall' || cab.type === 'open') {
+    pushP('top', 'Таван', 'pdch', innerW, D, 1, { l1: 1, l2: 0, w1: 0, w2: 0 });
+  } else {
+    pushP('rail', 'Царга (предна/задна)', 'pdch', innerW, 100, 2, { l1: 0, l2: 0, w1: 0, w2: 0 });
+  }
+
+  // Corner blind panel if type === 'corner'
+  if (cab.type === 'corner') {
+    const bw = Math.max(100, num(cab.blindWidth, 400));
+    pushP('blind', 'Сляпа челна бленда (ъгъл)', 'pdch', sideH, bw, 1, { l1: 1, l2: 0, w1: 0, w2: 0 });
+  }
+
+  // Shelves
+  if (shelves > 0) {
+    pushP('shelf', 'Рафт (подвижен)', 'pdch', Math.max(40, innerW - 4), Math.max(40, innerD - 20), shelves, { l1: 1, l2: 0, w1: 0, w2: 0 });
+  }
+
+  // Doors (2mm thick ABS edge on all 4 sides)
+  if (doors > 0) {
+    const gap = 3;
+    const activeW = cab.type === 'corner' ? Math.max(150, W - Math.max(100, num(cab.blindWidth, 400))) : W;
+    const doorW = Math.max(60, Math.round((activeW - gap * (doors + 1)) / doors));
+    const doorH = Math.max(80, H - gap * 2);
+    pushP('door', 'Вратичка', 'pdch', doorH, doorW, doors, { l1: 2, l2: 2, w1: 2, w2: 2 });
+  }
+
+  // Drawers
+  if (drawers > 0) {
+    const gap = 3;
+    const drW = Math.max(60, W - gap * 2);
+    const drH = Math.max(50, Math.round((H - gap * (drawers + 1)) / drawers));
+    pushP('dr_front', 'Чекмедже (чело)', 'pdch', drH, drW, drawers, { l1: 2, l2: 2, w1: 2, w2: 2 });
+
+    if (cab.makeDrawerBoxes !== false) {
+      const boxD = Math.max(200, Math.min(500, D - 60));
+      const boxH = Math.max(60, Math.min(180, drH - 35));
+      const boxInnerW = Math.max(80, innerW - 26 - 2 * thick);
+      pushP('dr_side', 'Чекмедже страница (кутия)', 'pdch', boxD, boxH, drawers * 2, { l1: 1, l2: 0, w1: 0, w2: 0 });
+      pushP('dr_fb', 'Чекмедже предна/задна (кутия)', 'pdch', boxInnerW, boxH, drawers * 2, { l1: 1, l2: 0, w1: 0, w2: 0 });
+      pushP('dr_hdf', 'Чекмедже дъно (HDF 3 мм)', 'hdf', boxD - 4, boxInnerW + 2 * thick - 4, drawers, { l1: 0, l2: 0, w1: 0, w2: 0 });
+    }
+  }
+
+  // HDF Back
+  if (cab.hasBack) {
+    pushP('hdf_back', 'Гръб HDF 3 мм', 'hdf', Math.max(50, H - 6), Math.max(50, W - 6), 1, { l1: 0, l2: 0, w1: 0, w2: 0 });
+  }
+
+  return [...rawParts.map(finalizePartMetrics), ...getCustomPartsForCab(cab.id)];
+}
+
+function finalizePartMetrics(p) {
+  let e1Mm = 0, e2Mm = 0;
+  const e = p.edge || { l1: 0, l2: 0, w1: 0, w2: 0 };
+  if (e.l1 === 1) e1Mm += p.len; else if (e.l1 === 2) e2Mm += p.len;
+  if (e.l2 === 1) e1Mm += p.len; else if (e.l2 === 2) e2Mm += p.len;
+  if (e.w1 === 1) e1Mm += p.wid; else if (e.w1 === 2) e2Mm += p.wid;
+  if (e.w2 === 1) e1Mm += p.wid; else if (e.w2 === 2) e2Mm += p.wid;
+
+  const edge1Lm = +((e1Mm * p.qty) / 1000).toFixed(2);
+  const edge2Lm = +((e2Mm * p.qty) / 1000).toFixed(2);
+  return Object.assign({}, p, { edge1Lm, edge2Lm, totalEdgeLm: +(edge1Lm + edge2Lm).toFixed(2) });
+}
+
+function mapCustomPartToObj(cp) {
+  const key = cp.id;
+  const defEdge = { l1: cp.mat === 'pdch' ? 1 : 0, l2: 0, w1: 0, w2: 0 };
+  const edge = getPartEdges(key, defEdge);
+  const parentCab = cp.cabId ? state.cabinets.find(c => c.id === cp.cabId) : null;
+  const cQty = parentCab ? Math.max(1, Math.floor(num(parentCab.cabQty, 1))) : 1;
+  const cabLabel = parentCab
+    ? (cQty > 1 ? `${parentCab.name} (×${cQty})` : parentCab.name)
+    : 'Свободен детайл';
+
+  return finalizePartMetrics({
+    key,
+    isCustom: true,
+    cabId: parentCab ? parentCab.id : '',
+    cabName: cabLabel,
+    partName: cp.name,
+    mat: cp.mat || 'pdch',
+    len: Math.round(cp.len),
+    wid: Math.round(cp.wid),
+    qty: Math.max(1, Math.floor(cp.qty)) * cQty,
+    edge,
+    defEdge
+  });
+}
+
+function getCustomPartsForCab(cabId) {
+  return (state.customParts || [])
+    .filter(cp => cp.cabId === cabId)
+    .map(mapCustomPartToObj);
+}
+
+function getUnassignedCustomParts() {
+  const validIds = new Set(state.cabinets.map(c => c.id));
+  return (state.customParts || [])
+    .filter(cp => !cp.cabId || !validIds.has(cp.cabId))
+    .map(mapCustomPartToObj);
+}
+
+// 2D Shelf-based sheet packer
+function packSheets(partsList, cfg) {
+  const S_L = Math.max(500, num(cfg.sheetL, 2800));
+  const S_W = Math.max(500, num(cfg.sheetW, 2070));
+  const kerf = Math.max(0, num(cfg.kerf, 4));
+  const allowRot = !!cfg.allowRotate;
+
+  const expanded = [];
+  partsList.forEach(p => {
+    const q = Math.max(1, Math.floor(num(p.qty, 1)));
+    for (let i = 0; i < q; i++) {
+      expanded.push({ cabName: p.cabName, partName: p.partName, origL: p.len, origW: p.wid });
+    }
+  });
+  expanded.sort((a, b) => Math.max(b.origL, b.origW) - Math.max(a.origL, a.origW));
+
+  const sheets = [];
+  const unplaced = [];
+
+  for (const item of expanded) {
+    let placed = false;
+    for (const sh of sheets) {
+      const tryOrient = (l, w, rot) => {
+        if (l > S_L || w > S_W) return false;
+        for (const row of sh.rows) {
+          const usedL = row.items.reduce((acc, r) => acc + r.l + kerf, 0);
+          if (w <= row.h && usedL + l <= S_L) {
+            row.items.push({ x: usedL, y: row.y, l, w, partName: item.partName, cabName: item.cabName, rot });
+            return true;
+          }
+        }
+        const usedY = sh.rows.reduce((acc, r) => Math.max(acc, r.y + r.h + kerf), 0);
+        if (usedY + w <= S_W) {
+          sh.rows.push({
+            y: usedY, h: w,
+            items: [{ x: 0, y: usedY, l, w, partName: item.partName, cabName: item.cabName, rot }]
+          });
+          return true;
+        }
+        return false;
+      };
+      if (tryOrient(item.origL, item.origW, false)) { placed = true; break; }
+      if (allowRot && tryOrient(item.origW, item.origL, true)) { placed = true; break; }
+    }
+
+    if (!placed) {
+      const fitsNormal = item.origL <= S_L && item.origW <= S_W;
+      const fitsRot = allowRot && item.origW <= S_L && item.origL <= S_W;
+      if (!fitsNormal && !fitsRot) { unplaced.push(item); continue; }
+      const useL = fitsNormal ? item.origL : item.origW;
+      const useW = fitsNormal ? item.origW : item.origL;
+      sheets.push({
+        index: sheets.length + 1,
+        rows: [{ y: 0, h: useW, items: [{ x: 0, y: 0, l: useL, w: useW, partName: item.partName, cabName: item.cabName, rot: !fitsNormal }] }]
+      });
+    }
+  }
+  return { sheets, unplaced, sheetAreaM2: (S_L * S_W) / 1e6 };
+}
+
+function renderCadDrawing() {
+  const svg = document.getElementById('cad-svg');
+  const view = state.drawView || 'front';
+
+  if (view === 'assembly') {
+    let g = `<rect x="0" y="0" width="820" height="430" fill="#0b1120" rx="10" />`;
+    g += `<text x="16" y="24" fill="#f59e0b" font-size="13" font-weight="800">${escHtml(state.title)} — ОБЩА СХЕМА НА РЕДА</text>`;
+
+    const expandedCabs = [];
+    state.cabinets.forEach(c => {
+      const cnt = Math.max(1, Math.floor(num(c.cabQty, 1)));
+      for (let i = 0; i < cnt; i++) expandedCabs.push(c);
+    });
+
+    const totalW = expandedCabs.reduce((acc, c) => acc + num(c.width, 600), 0);
+    const maxH = Math.max(700, ...expandedCabs.map(c => num(c.height, 720) + num(c.legH, 0)));
+    const scale = Math.min(720 / Math.max(400, totalW), 310 / maxH);
+    let curX = (820 - totalW * scale) / 2;
+    const baseLineY = 375;
+
+    expandedCabs.forEach(c => {
+      const cw = num(c.width, 600) * scale;
+      const ch = num(c.height, 720) * scale;
+      const lh = num(c.legH, 0) * scale;
+      const yTop = c.type === 'wall' ? (baseLineY - 2100 * scale) : (baseLineY - ch - lh);
+      const isAct = c.id === state.activeCabId;
+      const dash = c.type === 'custom' ? 'stroke-dasharray="5 3"' : '';
+      g += `<rect x="${curX.toFixed(1)}" y="${yTop.toFixed(1)}" width="${cw.toFixed(1)}" height="${ch.toFixed(1)}" fill="${isAct ? 'rgba(245,158,11,0.18)' : '#1e293b'}" stroke="${isAct ? '#f59e0b' : '#64748b'}" stroke-width="1.6" ${dash} />`;
+      if (lh > 1 && c.type !== 'wall') {
+        g += `<rect x="${(curX + 3).toFixed(1)}" y="${(yTop + ch).toFixed(1)}" width="4" height="${lh.toFixed(1)}" fill="#475569" />`;
+        g += `<rect x="${(curX + cw - 7).toFixed(1)}" y="${(yTop + ch).toFixed(1)}" width="4" height="${lh.toFixed(1)}" fill="#475569" />`;
+      }
+      if (cw > 34) {
+        g += `<text x="${(curX + cw / 2).toFixed(1)}" y="${(yTop + ch / 2).toFixed(1)}" fill="#f8fafc" font-size="10" font-weight="700" text-anchor="middle">${num(c.width, 600)}</text>`;
+      }
+      curX += cw;
+    });
+
+    g += `<line x1="40" y1="${baseLineY}" x2="780" y2="${baseLineY}" stroke="#475569" stroke-width="1.5" />`;
+    g += `<text x="410" y="408" fill="#7dd3fc" font-size="12.5" font-weight="800" text-anchor="middle">Обща ширина на конфигурацията: ${totalW} мм (${expandedCabs.length} модула)</text>`;
+    svg.innerHTML = g;
+    return;
+  }
+
+  const cab = activeCab();
+  const thick = num(state.config.boardThick, 18);
+  const W = num(cab.width, 600);
+  const H = num(cab.height, 720);
+  const D = num(cab.depth, 560);
+  const shelves = Math.max(0, Math.floor(num(cab.shelves, 0)));
+  const doors = Math.max(0, Math.floor(num(cab.doors, 0)));
+  const drawers = Math.max(0, Math.floor(num(cab.drawers, 0)));
+  const legH = cab.type === 'custom' ? 0 : Math.max(0, num(cab.legH, 0));
+
+  const pad = 70;
+  const maxW = 820 - pad * 2;
+  const maxH = 430 - pad * 2;
+
+  let objW = W, objH = H + legH;
+  if (view === 'side') { objW = D; objH = H + legH; }
+  if (view === 'top') { objW = W; objH = D; }
+
+  const scale = Math.min(maxW / Math.max(100, objW), maxH / Math.max(100, objH));
+  const rw = objW * scale;
+  const rh = objH * scale;
+  const ox = (820 - rw) / 2;
+  const oy = (430 - rh) / 2 + 8;
+  const tPx = Math.max(3, thick * scale);
+  const legPx = legH * scale;
+  const bodyH = rh - legPx;
+
+  let g = `<rect x="0" y="0" width="820" height="430" fill="#0b1120" rx="10" />`;
+  const viewLabel = view === 'front' ? 'ИЗГЛЕД ОТПРЕД' : (view === 'side' ? 'СТРАНИЧЕН РАЗРЕЗ' : 'ПЛАН ОТГОРЕ');
+  g += `<text x="16" y="24" fill="#f59e0b" font-size="13" font-weight="800">${escHtml(cab.name)} — ${viewLabel}</text>`;
+  g += `<text x="804" y="24" fill="#94a3b8" font-size="12" text-anchor="end">Ш:${W} × В:${H} × Д:${D} мм (ПДЧ ${thick} мм)</text>`;
+
+  // Custom free furniture box outline
+  if (cab.type === 'custom') {
+    const customList = getCustomPartsForCab(cab.id);
+    g += `<rect x="${ox}" y="${oy}" width="${rw}" height="${rh}" fill="rgba(168,85,247,0.10)" stroke="#c084fc" stroke-width="2" stroke-dasharray="7 4" rx="4" />`;
+    g += `<text x="${ox + rw / 2}" y="${oy + rh / 2 - 8}" fill="#e9d5ff" font-size="13" font-weight="800" text-anchor="middle">СВОБОДНА МЕБЕЛ ПО ВАШ ЧЕРТЕЖ</text>`;
+    g += `<text x="${ox + rw / 2}" y="${oy + rh / 2 + 12}" fill="#94a3b8" font-size="11.5" text-anchor="middle">Зададени детайли към този модул: ${customList.length} позиции (${customList.reduce((a, x) => a + x.qty, 0)} бр.)</text>`;
+    const topDim = view === 'side' ? D : W;
+    const leftDim = view === 'top' ? D : H;
+    g += `<text x="${ox + rw / 2}" y="${oy - 12}" fill="#7dd3fc" font-size="12" font-weight="700" text-anchor="middle">${topDim} мм</text>`;
+    g += `<text x="${ox - 12}" y="${oy + rh / 2}" fill="#86efac" font-size="12" font-weight="700" text-anchor="end" dominant-baseline="middle">${leftDim} мм</text>`;
+    svg.innerHTML = g;
+    return;
+  }
+
+  if (view !== 'top' && legPx > 1) {
+    const legW = Math.max(4, 36 * scale);
+    g += `<rect x="${ox + 8}" y="${oy + bodyH}" width="${legW}" height="${legPx}" fill="#475569" stroke="#94a3b8" stroke-width="1" />`;
+    g += `<rect x="${ox + rw - legW - 8}" y="${oy + bodyH}" width="${legW}" height="${legPx}" fill="#475569" stroke="#94a3b8" stroke-width="1" />`;
+  }
+
+  if (view === 'front') {
+    const isInset = cab.sideMode === 'inset';
+    const sideY = isInset ? oy : oy + tPx;
+    const sideH = isInset ? bodyH : Math.max(6, bodyH - 2 * tPx);
+    g += `<rect x="${ox}" y="${sideY}" width="${tPx}" height="${sideH}" fill="#d97706" stroke="#fbbf24" stroke-width="1" />`;
+    g += `<rect x="${ox + rw - tPx}" y="${sideY}" width="${tPx}" height="${sideH}" fill="#d97706" stroke="#fbbf24" stroke-width="1" />`;
+    g += `<rect x="${ox}" y="${oy + bodyH - tPx}" width="${rw}" height="${tPx}" fill="#b45309" stroke="#fbbf24" stroke-width="1" />`;
+
+    if (cab.topBar || cab.type !== 'base') {
+      g += `<rect x="${ox}" y="${oy}" width="${rw}" height="${tPx}" fill="#b45309" stroke="#fbbf24" stroke-width="1" />`;
+    } else {
+      const railH = Math.max(4, 100 * scale);
+      g += `<rect x="${ox + tPx}" y="${oy}" width="${Math.max(4, rw - 2 * tPx)}" height="${railH}" fill="#92400e" fill-opacity="0.55" stroke="#f59e0b" stroke-dasharray="4 2" />`;
+    }
+
+    const innerTop = oy + tPx;
+    const innerBot = oy + bodyH - tPx;
+    const innerH = Math.max(10, innerBot - innerTop);
+    const innerLeft = ox + tPx;
+    const innerW = Math.max(10, rw - 2 * tPx);
+
+    if (cab.type === 'corner') {
+      const bwPx = Math.min(innerW * 0.85, Math.max(100, num(cab.blindWidth, 400)) * scale);
+      g += `<rect x="${innerLeft}" y="${innerTop}" width="${bwPx}" height="${innerH}" fill="rgba(148,163,184,0.22)" stroke="#94a3b8" stroke-width="1.2" />`;
+      g += `<text x="${innerLeft + bwPx / 2}" y="${innerTop + innerH / 2}" fill="#cbd5e1" font-size="10" text-anchor="middle">Сляпа ${num(cab.blindWidth, 400)}</text>`;
+    }
+
+    if (shelves > 0) {
+      for (let i = 1; i <= shelves; i++) {
+        const sy = innerTop + (innerH * i) / (shelves + 1);
+        g += `<rect x="${innerLeft + 2}" y="${sy - tPx / 2}" width="${Math.max(4, innerW - 4)}" height="${tPx}" fill="#fbbf24" fill-opacity="0.7" />`;
+      }
+    }
+
+    if (doors > 0) {
+      const blindOffset = cab.type === 'corner' ? Math.min(innerW * 0.85, Math.max(100, num(cab.blindWidth, 400)) * scale) : 0;
+      const activePxW = Math.max(12, innerW - blindOffset);
+      const dw = activePxW / doors;
+      for (let i = 0; i < doors; i++) {
+        const dx = innerLeft + blindOffset + i * dw + 1.5;
+        g += `<rect x="${dx}" y="${innerTop + 1.5}" width="${Math.max(4, dw - 3)}" height="${Math.max(6, innerH - 3)}" fill="#38bdf8" fill-opacity="0.12" stroke="#38bdf8" stroke-width="1.5" rx="2" />`;
+      }
+    }
+
+    if (drawers > 0) {
+      const drH = innerH / drawers;
+      for (let i = 0; i < drawers; i++) {
+        const dy = innerTop + i * drH + 1.5;
+        g += `<rect x="${innerLeft + 1.5}" y="${dy}" width="${Math.max(6, innerW - 3)}" height="${Math.max(6, drH - 3)}" fill="#a855f7" fill-opacity="0.14" stroke="#c084fc" stroke-width="1.5" rx="2" />`;
+        g += `<line x1="${innerLeft + innerW * 0.35}" y1="${dy + drH * 0.5}" x2="${innerLeft + innerW * 0.65}" y2="${dy + drH * 0.5}" stroke="#f1f5f9" stroke-width="2" stroke-linecap="round" />`;
+      }
+    }
+
+    const dimY = oy - 14;
+    g += `<line x1="${ox}" y1="${dimY}" x2="${ox + rw}" y2="${dimY}" stroke="#38bdf8" stroke-width="1.2" />`;
+    g += `<text x="${ox + rw / 2}" y="${dimY - 5}" fill="#7dd3fc" font-size="12" font-weight="700" text-anchor="middle">${W} мм</text>`;
+
+    const dimX = ox - 14;
+    g += `<line x1="${dimX}" y1="${oy}" x2="${dimX}" y2="${oy + bodyH}" stroke="#4ade80" stroke-width="1.2" />`;
+    g += `<text x="${dimX - 6}" y="${oy + bodyH / 2}" fill="#86efac" font-size="12" font-weight="700" text-anchor="end" dominant-baseline="middle">${H} мм</text>`;
+
+  } else if (view === 'side') {
+    g += `<rect x="${ox}" y="${oy}" width="${rw}" height="${bodyH}" fill="#1e293b" stroke="#f59e0b" stroke-width="2" />`;
+    g += `<rect x="${ox}" y="${oy + bodyH - tPx}" width="${rw}" height="${tPx}" fill="#d97706" />`;
+    if (cab.topBar || cab.type !== 'base') {
+      g += `<rect x="${ox}" y="${oy}" width="${rw}" height="${tPx}" fill="#d97706" />`;
+    }
+    if (cab.hasBack) {
+      const backPx = Math.max(2, 3 * scale);
+      g += `<rect x="${ox}" y="${oy + tPx}" width="${backPx}" height="${Math.max(4, bodyH - 2 * tPx)}" fill="#94a3b8" />`;
+    }
+    const innerTop = oy + tPx;
+    const innerH = Math.max(10, bodyH - 2 * tPx);
+    if (shelves > 0) {
+      for (let i = 1; i <= shelves; i++) {
+        const sy = innerTop + (innerH * i) / (shelves + 1);
+        g += `<rect x="${ox + 6}" y="${sy - tPx / 2}" width="${Math.max(8, rw - 18)}" height="${tPx}" fill="#fbbf24" fill-opacity="0.75" />`;
+      }
+    }
+    g += `<text x="${ox + rw / 2}" y="${oy - 12}" fill="#7dd3fc" font-size="12" font-weight="700" text-anchor="middle">Дълбочина: ${D} мм</text>`;
+    g += `<text x="${ox - 12}" y="${oy + bodyH / 2}" fill="#86efac" font-size="12" font-weight="700" text-anchor="end" dominant-baseline="middle">${H} мм</text>`;
+  } else {
+    g += `<rect x="${ox}" y="${oy}" width="${rw}" height="${rh}" fill="#1e293b" stroke="#f59e0b" stroke-width="2" />`;
+    g += `<rect x="${ox}" y="${oy}" width="${tPx}" height="${rh}" fill="#d97706" />`;
+    g += `<rect x="${ox + rw - tPx}" y="${oy}" width="${tPx}" height="${rh}" fill="#d97706" />`;
+    if (cab.hasBack) {
+      const backPx = Math.max(2, 3 * scale);
+      g += `<rect x="${ox + tPx}" y="${oy}" width="${Math.max(4, rw - 2 * tPx)}" height="${backPx}" fill="#94a3b8" />`;
+    }
+    g += `<text x="${ox + rw / 2}" y="${oy - 12}" fill="#7dd3fc" font-size="12" font-weight="700" text-anchor="middle">Ширина: ${W} мм</text>`;
+    g += `<text x="${ox - 12}" y="${oy + rh / 2}" fill="#86efac" font-size="12" font-weight="700" text-anchor="end" dominant-baseline="middle">${D} мм</text>`;
+  }
+
+  svg.innerHTML = g;
+}
+
+function renderAll() {
+  saveState();
+  const cab = activeCab();
+  const thick = Math.max(10, num(state.config.boardThick, 18));
+
+  document.getElementById('proj-title').value = state.title || '';
+  document.getElementById('proj-client').value = state.client || '';
+
+  document.getElementById('cab-tabs').innerHTML = state.cabinets.map(c => {
+    const q = Math.max(1, Math.floor(num(c.cabQty, 1)));
+    const icon = c.type === 'custom' ? '✏️ ' : '';
+    return `<button class="cab-pill ${c.id === cab.id ? 'active' : ''}" onclick="selectCabinet('${c.id}')">${icon}${escHtml(c.name || 'Шкаф')}${q > 1 ? ' ×' + q : ''}</button>`;
+  }).join('');
+
+  // Populate custom part target cabinet selector (defaulting to active cabinet)
+  const targetSel = document.getElementById('cp-target-cab');
+  if (targetSel) {
+    const prevVal = targetSel.value;
+    targetSel.innerHTML =
+      state.cabinets.map(c => `<option value="${c.id}">Към: ${escHtml(c.name || 'Шкаф')}</option>`).join('') +
+      `<option value="">Общ (не е вързан към шкаф)</option>`;
+    targetSel.value = state.cabinets.some(c => c.id === cab.id) ? cab.id : prevVal;
+  }
+
+  ['front', 'side', 'top', 'assembly'].forEach(v => {
+    document.getElementById('dtab-' + v)?.classList.toggle('active', state.drawView === v);
+  });
+
+  const isCustomCab = cab.type === 'custom';
+  document.getElementById('cab-name').value = cab.name || '';
+  document.getElementById('cab-type').value = cab.type || 'base';
+  document.getElementById('cab-w').value = cab.width;
+  document.getElementById('cab-h').value = cab.height;
+  document.getElementById('cab-d').value = cab.depth;
+  document.getElementById('cab-standard-controls').style.display = isCustomCab ? 'none' : 'block';
+  document.getElementById('cab-custom-hint').style.display = isCustomCab ? 'block' : 'none';
+
+  document.getElementById('cab-shelves').value = cab.shelves;
+  document.getElementById('cab-doors').value = cab.doors;
+  document.getElementById('cab-drawers').value = cab.drawers;
+  document.getElementById('cab-sideMode').value = cab.sideMode || 'overlay';
+  document.getElementById('cab-legH').value = cab.legH ?? 0;
+  document.getElementById('cab-qty').value = cab.cabQty ?? 1;
+  document.getElementById('cab-qty-custom').value = cab.cabQty ?? 1;
+  document.getElementById('cab-blindW').value = cab.blindWidth ?? 400;
+  document.getElementById('corner-blind-wrap').style.display = cab.type === 'corner' ? 'block' : 'none';
+  document.getElementById('cab-back').checked = !!cab.hasBack;
+  document.getElementById('cab-topBar').checked = !!cab.topBar;
+  document.getElementById('cab-drawerBoxes').checked = cab.makeDrawerBoxes !== false;
+
+  document.getElementById('cfg-thick').value = state.config.boardThick;
+  document.getElementById('cfg-sheetL').value = state.config.sheetL;
+  document.getElementById('cfg-sheetW').value = state.config.sheetW;
+  document.getElementById('cfg-kerf').value = state.config.kerf;
+  document.getElementById('cfg-sheetPrice').value = state.config.sheetPrice;
+  document.getElementById('cfg-hdfPrice').value = state.config.hdfPrice;
+  document.getElementById('cfg-edgePrice').value = state.config.edgePrice;
+  document.getElementById('cfg-edge2Price').value = state.config.edge2Price;
+  document.getElementById('cfg-cutService').value = state.config.cutServicePerSheet;
+  document.getElementById('cfg-laborPct').value = state.config.laborPct;
+  document.getElementById('cfg-worktopEur').value = state.config.worktopEur;
+  document.getElementById('cfg-rot').checked = !!state.config.allowRotate;
+
+  renderCadDrawing();
+
+  const activeParts = buildCabinetParts(cab, thick);
+  const scope = document.getElementById('parts-scope')?.value || 'all';
+  const scopedParts = scope === 'active'
+    ? activeParts
+    : [...state.cabinets.flatMap(c => buildCabinetParts(c, thick)), ...getUnassignedCustomParts()];
+
+  const cabPdchM2 = activeParts.filter(p => p.mat === 'pdch').reduce((acc, p) => acc + (p.len * p.wid * p.qty) / 1e6, 0);
+  const cabHdfM2 = activeParts.filter(p => p.mat === 'hdf').reduce((acc, p) => acc + (p.len * p.wid * p.qty) / 1e6, 0);
+  const cabEdgeLm = activeParts.reduce((acc, p) => acc + p.totalEdgeLm, 0);
+  const cabPartsCnt = activeParts.reduce((acc, p) => acc + p.qty, 0);
+
+  document.getElementById('cab-kpis').innerHTML = `
+    <div class="kpi-mini"><div class="lbl">Детайли (модул)</div><div class="val" style="color:#fde68a;">${cabPartsCnt} бр.</div></div>
+    <div class="kpi-mini"><div class="lbl">Площ ПДЧ ${thick} мм</div><div class="val" style="color:#7dd3fc;">${cabPdchM2.toFixed(2)} м²</div></div>
+    <div class="kpi-mini"><div class="lbl">Площ HDF 3 мм</div><div class="val" style="color:#cbd5e1;">${cabHdfM2.toFixed(2)} м²</div></div>
+    <div class="kpi-mini"><div class="lbl">Кант (0.8 + 2 мм)</div><div class="val" style="color:#86efac;">${cabEdgeLm.toFixed(2)} л.м</div></div>
+  `;
+
+  // Render Parts Table
+  const edgeLabel = (v) => v === 2 ? '2мм' : (v === 1 ? '0.8' : '—');
+  const edgeCls = (v) => v === 2 ? 'ebtn thick2' : (v === 1 ? 'ebtn on' : 'ebtn');
+  document.getElementById('parts-tbody').innerHTML = scopedParts.map(p => {
+    const defJson = encodeURIComponent(JSON.stringify(p.defEdge || { l1: 0, l2: 0, w1: 0, w2: 0 }));
+    const e = p.edge || { l1: 0, l2: 0, w1: 0, w2: 0 };
+    return `
+      <tr>
+        <td>${escHtml(p.cabName)}</td>
+        <td><strong>${escHtml(p.partName)}</strong> ${p.isCustom ? '<span class="badge badge-manual">мой</span>' : ''}</td>
+        <td>${p.mat === 'hdf' ? '<span class="badge badge-hdf">HDF</span>' : '<span class="badge">ПДЧ</span>'}</td>
+        <td class="num">${p.len}</td>
+        <td class="num">${p.wid}</td>
+        <td class="num"><strong>${p.qty}</strong></td>
+        <td>
+          ${p.mat === 'pdch' ? `
+            <div class="edge-box-group">
+              <button class="${edgeCls(e.l1)}" title="Дължина 1" onclick="cyclePartEdge('${p.key}','l1','${defJson}')">Д1:${edgeLabel(e.l1)}</button>
+              <button class="${edgeCls(e.l2)}" title="Дължина 2" onclick="cyclePartEdge('${p.key}','l2','${defJson}')">Д2:${edgeLabel(e.l2)}</button>
+              <button class="${edgeCls(e.w1)}" title="Ширина 1" onclick="cyclePartEdge('${p.key}','w1','${defJson}')">Ш1:${edgeLabel(e.w1)}</button>
+              <button class="${edgeCls(e.w2)}" title="Ширина 2" onclick="cyclePartEdge('${p.key}','w2','${defJson}')">Ш2:${edgeLabel(e.w2)}</button>
+            </div>
+          ` : '<span style="color:var(--muted);font-size:11px;">без кант</span>'}
+        </td>
+        <td class="num">${p.totalEdgeLm.toFixed(2)}</td>
+        <td class="num">${p.isCustom ? `<button class="btn btn-xs btn-red" onclick="deleteCustomPart('${p.key}')">✕</button>` : ''}</td>
+      </tr>
+    `;
+  }).join('');
+
+  // Cutlist for PDCH & HDF separately
+  const pdchParts = scopedParts.filter(p => p.mat === 'pdch');
+  const hdfParts = scopedParts.filter(p => p.mat === 'hdf');
+  const packPdch = packSheets(pdchParts, state.config);
+  const packHdf = packSheets(hdfParts, state.config);
+
+  const pdchCnt = packPdch.sheets.length;
+  const hdfCnt = packHdf.sheets.length;
+  const edge1Total = scopedParts.reduce((a, p) => a + p.edge1Lm, 0);
+  const edge2Total = scopedParts.reduce((a, p) => a + p.edge2Lm, 0);
+
+  document.getElementById('cutlist-summary-badge').textContent =
+    `ПДЧ: ${pdchCnt} л. • HDF: ${hdfCnt} л. • Кант 0.8: ${edge1Total.toFixed(2)} м | 2мм: ${edge2Total.toFixed(2)} м`;
+
+  const S_L = Math.max(500, num(state.config.sheetL, 2800));
+  const S_W = Math.max(500, num(state.config.sheetW, 2070));
+
+  const renderSheetGroup = (sheets, matLabel, isHdf) => sheets.map(sh => {
+    const usedAreaM2 = sh.rows.reduce((rAcc, r) => rAcc + r.items.reduce((iAcc, it) => iAcc + (it.l * it.w) / 1e6, 0), 0);
+    const effPct = Math.min(100, (usedAreaM2 / Math.max(0.01, packPdch.sheetAreaM2)) * 100);
+    const rectsSvg = sh.rows.map(r => r.items.map(it => {
+      const x = (it.x / S_L) * 780;
+      const y = (it.y / S_W) * 320;
+      const w = Math.max(6, (it.l / S_L) * 780);
+      const h = Math.max(6, (it.w / S_W) * 320);
+      const fill = isHdf ? 'rgba(148,163,184,0.22)' : (it.rot ? 'rgba(56,189,248,0.22)' : 'rgba(245,158,11,0.22)');
+      const stroke = isHdf ? '#94a3b8' : (it.rot ? '#38bdf8' : '#f59e0b');
+      const showTxt = w > 54 && h > 20;
+      return `
+        <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" fill="${fill}" stroke="${stroke}" stroke-width="1.4" />
+        ${showTxt ? `<text x="${(x + w / 2).toFixed(1)}" y="${(y + h / 2 - 4).toFixed(1)}" fill="#f8fafc" font-size="10" font-weight="700" text-anchor="middle">${escHtml(it.partName)}</text>
+        <text x="${(x + w / 2).toFixed(1)}" y="${(y + h / 2 + 8).toFixed(1)}" fill="#cbd5e1" font-size="9.5" text-anchor="middle">${it.l}×${it.w}${it.rot ? ' ↻' : ''}</text>` : ''}
+      `;
+    }).join('')).join('');
+
+    return `
+      <div class="sheet-card">
+        <div class="sheet-hdr">
+          <strong>${matLabel} — Лист № ${sh.index} (${S_L} × ${S_W} мм)</strong>
+          <span>Използвано: <strong>${effPct.toFixed(1)}%</strong> (${usedAreaM2.toFixed(2)} от ${packPdch.sheetAreaM2.toFixed(2)} м²)</span>
+        </div>
+        <svg class="sheet-svg" viewBox="0 0 780 320" xmlns="http://www.w3.org/2000/svg">${rectsSvg}</svg>
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('cutlist-sheets').innerHTML =
+    renderSheetGroup(packPdch.sheets, `ПДЧ ${thick} мм`, false) +
+    renderSheetGroup(packHdf.sheets, 'HDF Гръб 3 мм', true);
+
+  // Hardware Table & Offer Summary
+  const hwList = state.hardware || [];
+  document.getElementById('hw-tbody').innerHTML = hwList.map((h, idx) => `
+    <tr>
+      <td>${escHtml(h.name)}</td>
+      <td class="num"><input type="number" value="${h.qty}" min="1" style="width:68px; text-align:right;" oninput="updateHw(${idx},'qty',this.value)" /></td>
+      <td class="num"><input type="number" value="${h.price}" min="0" step="0.1" style="width:82px; text-align:right;" oninput="updateHw(${idx},'price',this.value)" /></td>
+      <td class="num"><strong>${fmtEur(num(h.qty) * num(h.price))}</strong></td>
+      <td class="num"><button class="btn btn-xs btn-red" onclick="deleteHw(${idx})">✕</button></td>
+    </tr>
+  `).join('');
+
+  const costSheets = round2(pdchCnt * num(state.config.sheetPrice) + hdfCnt * num(state.config.hdfPrice));
+  const costEdge = round2(edge1Total * num(state.config.edgePrice) + edge2Total * num(state.config.edge2Price));
+  const costCutSvc = round2((pdchCnt + hdfCnt) * num(state.config.cutServicePerSheet));
+  const costHw = round2(hwList.reduce((a, h) => a + num(h.qty) * num(h.price), 0));
+  const costWorktop = round2(num(state.config.worktopEur));
+  const baseMatTotal = round2(costSheets + costEdge + costCutSvc + costHw + costWorktop);
+  const laborEur = round2(baseMatTotal * (num(state.config.laborPct) / 100));
+  const grandClientTotal = round2(baseMatTotal + laborEur);
+
+  document.getElementById('offer-summary-box').innerHTML = `
+    <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;">
+      <span>Плочи (ПДЧ ${pdchCnt} л. + HDF ${hdfCnt} л.):</span><strong>${fmtEur(costSheets)}</strong>
+    </div>
+    <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;">
+      <span>Кант (${(edge1Total + edge2Total).toFixed(2)} л.м) + Разкрой/кантиране:</span><strong>${fmtEur(costEdge + costCutSvc)}</strong>
+    </div>
+    <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;">
+      <span>Обков, механизми и плотове:</span><strong>${fmtEur(costHw + costWorktop)}</strong>
+    </div>
+    <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px; color:#7dd3fc;">
+      <span>Общо себестойност материали и разкрой:</span><strong>${fmtEur(baseMatTotal)}</strong>
+    </div>
+    <div style="display:flex; justify-content:space-between; font-size:13.5px; margin-bottom:6px; color:#86efac;">
+      <span>Труд (изработка, сглобяване и монтаж +${num(state.config.laborPct)}%):</span><strong>+${fmtEur(laborEur)}</strong>
+    </div>
+    <div style="display:flex; justify-content:space-between; align-items:baseline; border-top:1px solid rgba(245,158,11,0.4); padding-top:8px; margin-top:6px;">
+      <span style="font-size:15px; font-weight:800;">КРАЙНА ОФЕРТА ЗА КЛИЕНТА:</span>
+      <strong style="font-size:21px; color:#f59e0b;">${fmtEur(grandClientTotal)}</strong>
+    </div>
+  `;
+}
+
+function selectCabinet(id) { state.activeCabId = id; renderAll(); }
+function setDrawView(v) { state.drawView = v; renderAll(); }
+function updateProjMeta(field, val) { state[field] = val; saveState(); }
+
+function updateCabField(field, val) {
+  const cab = activeCab();
+  if (!cab) return;
+  if (['width', 'height', 'depth', 'shelves', 'doors', 'drawers', 'legH', 'cabQty', 'blindWidth'].includes(field)) {
+    cab[field] = Math.max(0, num(val, 0));
+  } else {
+    cab[field] = val;
+  }
+  renderAll();
+}
+
+function updateCfg(field, val) {
+  state.config[field] = field === 'allowRotate' ? !!val : Math.max(0, num(val, 0));
+  renderAll();
+}
+
+function addPreset(presetKey) {
+  const n = state.cabinets.length + 1;
+  const map = {
+    custom_free: { name: `Мебел по мой чертеж #${n}`, type: 'custom', width: 1200, height: 750, depth: 600, shelves: 0, doors: 0, drawers: 0, sideMode: 'overlay', legH: 0, blindWidth: 400, cabQty: 1, hasBack: false, topBar: true, makeDrawerBoxes: false },
+    base_doors: { name: `Долен шкаф 800 #${n}`, type: 'base', width: 800, height: 720, depth: 560, shelves: 1, doors: 2, drawers: 0, sideMode: 'overlay', legH: 100, blindWidth: 400, cabQty: 1, hasBack: true, topBar: false, makeDrawerBoxes: true },
+    sink: { name: `Шкаф мивка 800 #${n}`, type: 'base', width: 800, height: 720, depth: 560, shelves: 0, doors: 2, drawers: 0, sideMode: 'overlay', legH: 100, blindWidth: 400, cabQty: 1, hasBack: false, topBar: false, makeDrawerBoxes: false },
+    drawers: { name: `Чекмеджета 600 #${n}`, type: 'base', width: 600, height: 720, depth: 560, shelves: 0, doors: 0, drawers: 3, sideMode: 'overlay', legH: 100, blindWidth: 400, cabQty: 1, hasBack: true, topBar: false, makeDrawerBoxes: true },
+    wall: { name: `Горен шкаф 800 #${n}`, type: 'wall', width: 800, height: 720, depth: 320, shelves: 2, doors: 2, drawers: 0, sideMode: 'overlay', legH: 0, blindWidth: 400, cabQty: 1, hasBack: true, topBar: true, makeDrawerBoxes: false },
+    corner: { name: `Ъглов шкаф 1000 #${n}`, type: 'corner', width: 1000, height: 720, depth: 560, shelves: 1, doors: 1, drawers: 0, sideMode: 'overlay', legH: 100, blindWidth: 450, cabQty: 1, hasBack: true, topBar: false, makeDrawerBoxes: false },
+    wardrobe: { name: `Гардероб 1000 #${n}`, type: 'tall', width: 1000, height: 2200, depth: 580, shelves: 5, doors: 2, drawers: 2, sideMode: 'overlay', legH: 60, blindWidth: 400, cabQty: 1, hasBack: true, topBar: true, makeDrawerBoxes: true },
+    open_shelf: { name: `Етажерка 600 #${n}`, type: 'open', width: 600, height: 1800, depth: 300, shelves: 4, doors: 0, drawers: 0, sideMode: 'overlay', legH: 40, blindWidth: 400, cabQty: 1, hasBack: true, topBar: true, makeDrawerBoxes: false }
+  };
+  const item = Object.assign({ id: uid() }, map[presetKey] || map.base_doors);
+  state.cabinets.push(item);
+  state.activeCabId = item.id;
+  renderAll();
+  showToast(`⚡ Добавен: ${item.name}`);
+}
+
+function addCabinet() { addPreset('base_doors'); }
+
+function duplicateCabinet() {
+  const src = activeCab();
+  if (!src) return;
+  const copy = JSON.parse(JSON.stringify(src));
+  copy.id = uid();
+  copy.name = (src.name || 'Шкаф') + ' (копие)';
+  state.cabinets.push(copy);
+
+  // Also duplicate any custom parts attached to this cabinet
+  const attached = (state.customParts || []).filter(cp => cp.cabId === src.id);
+  attached.forEach(cp => {
+    const cpCopy = JSON.parse(JSON.stringify(cp));
+    cpCopy.id = uid();
+    cpCopy.cabId = copy.id;
+    state.customParts.push(cpCopy);
+  });
+
+  state.activeCabId = copy.id;
+  renderAll();
+  showToast('📋 Копиран шкаф (заедно с детайлите му)');
+}
+
+function deleteActiveCabinet() {
+  if (state.cabinets.length <= 1) return alert('Трябва да остане поне един шкаф.');
+  const cab = activeCab();
+  state.cabinets = state.cabinets.filter(c => c.id !== cab.id);
+  state.customParts = (state.customParts || []).filter(cp => cp.cabId !== cab.id);
+  state.activeCabId = state.cabinets[0].id;
+  renderAll();
+  showToast('🗑️ Изтрит шкаф');
+}
+
+function addCustomPart() {
+  const name = document.getElementById('cp-name').value.trim();
+  const cabId = document.getElementById('cp-target-cab')?.value || '';
+  const mat = document.getElementById('cp-mat').value;
+  const len = Math.max(30, num(document.getElementById('cp-len').value, 500));
+  const wid = Math.max(30, num(document.getElementById('cp-wid').value, 100));
+  const qty = Math.max(1, Math.floor(num(document.getElementById('cp-qty').value, 1)));
+  if (!name) return alert('Въведи име на детайла (напр. Цокъл, Бленда или Плот).');
+  state.customParts.push({ id: uid(), cabId, name, mat, len, wid, qty });
+  document.getElementById('cp-name').value = '';
+  renderAll();
+  showToast(`+ Добавен детайл „${name}“`);
+}
+
+function deleteCustomPart(id) {
+  state.customParts = state.customParts.filter(x => x.id !== id);
+  renderAll();
+}
+
+function autoCalcHardware() {
+  let totalDoors = 0, totalDrawers = 0, totalLegs = 0, totalShelves = 0;
+  state.cabinets.forEach(c => {
+    if (c.type === 'custom') return;
+    const q = Math.max(1, Math.floor(num(c.cabQty, 1)));
+    totalDoors += Math.max(0, Math.floor(num(c.doors, 0))) * q;
+    totalDrawers += Math.max(0, Math.floor(num(c.drawers, 0))) * q;
+    totalShelves += Math.max(0, Math.floor(num(c.shelves, 0))) * q;
+    if (num(c.legH, 0) > 0 && c.type !== 'wall') totalLegs += 4 * q;
+  });
+  const hinges = totalDoors * (state.cabinets.some(c => num(c.height, 0) > 1400) ? 3 : 2);
+  const handles = totalDoors + totalDrawers;
+  const list = [];
+  if (hinges > 0) list.push({ id: uid(), name: 'Панта с плавно прибиране + пластина', qty: hinges, price: 2.40 });
+  if (totalDrawers > 0) list.push({ id: uid(), name: 'Водачи телескопични / тандем (чифт)', qty: totalDrawers, price: 11.50 });
+  if (totalLegs > 0) list.push({ id: uid(), name: 'Крачета регулируеми + щипки за цокъл', qty: totalLegs, price: 0.65 });
+  if (handles > 0) list.push({ id: uid(), name: 'Дръжки мебелни / кант профил', qty: handles, price: 3.20 });
+  if (totalShelves > 0) list.push({ id: uid(), name: 'Рафтоносачи метални (к-т 4 бр.)', qty: totalShelves, price: 0.40 });
+  list.push({ id: uid(), name: 'Минификсове, дибли, окачвачи и винтове (к-т)', qty: 1, price: round2(state.cabinets.length * 6.5) });
+  state.hardware = list;
+  renderAll();
+  showToast('🪄 Обковът е изчислен автоматично!');
+}
+
+function addHardwareItem() {
+  const name = document.getElementById('hw-name').value.trim();
+  const qty = Math.max(1, Math.floor(num(document.getElementById('hw-qty').value, 1)));
+  const price = Math.max(0, num(document.getElementById('hw-price').value, 0));
+  if (!name) return alert('Въведи наименование на обкова.');
+  state.hardware.push({ id: uid(), name, qty, price });
+  document.getElementById('hw-name').value = '';
+  renderAll();
+}
+
+function updateHw(idx, field, val) {
+  if (!state.hardware[idx]) return;
+  state.hardware[idx][field] = Math.max(0, num(val, 0));
+  renderAll();
+}
+
+function deleteHw(idx) {
+  state.hardware.splice(idx, 1);
+  renderAll();
+}
+
+function copyClientQuoteViber() {
+  const thick = Math.max(10, num(state.config.boardThick, 18));
+  const allParts = [...state.cabinets.flatMap(c => buildCabinetParts(c, thick)), ...getUnassignedCustomParts()];
+  const packPdch = packSheets(allParts.filter(p => p.mat === 'pdch'), state.config);
+  const packHdf = packSheets(allParts.filter(p => p.mat === 'hdf'), state.config);
+  const edge1 = allParts.reduce((a, p) => a + p.edge1Lm, 0);
+  const edge2 = allParts.reduce((a, p) => a + p.edge2Lm, 0);
+
+  const costSheets = round2(packPdch.sheets.length * num(state.config.sheetPrice) + packHdf.sheets.length * num(state.config.hdfPrice));
+  const costEdge = round2(edge1 * num(state.config.edgePrice) + edge2 * num(state.config.edge2Price));
+  const costCutSvc = round2((packPdch.sheets.length + packHdf.sheets.length) * num(state.config.cutServicePerSheet));
+  const costHw = round2((state.hardware || []).reduce((a, h) => a + num(h.qty) * num(h.price), 0));
+  const costWorktop = round2(num(state.config.worktopEur));
+  const baseMat = round2(costSheets + costEdge + costCutSvc + costHw + costWorktop);
+  const labor = round2(baseMat * (num(state.config.laborPct) / 100));
+  const grand = round2(baseMat + labor);
+
+  const lines = [
+    `📐 *ОФЕРТА ЗА МЕБЕЛИ — ${state.title}*`,
+    state.client ? `👤 Клиент: ${state.client}` : '',
+    ``,
+    `🗄️ *МОДУЛИ:*`,
+    ...state.cabinets.map((c, i) => `${i + 1}. ${c.name} (${c.width}×${c.height}×${c.depth} мм)${num(c.cabQty, 1) > 1 ? ' ×' + c.cabQty : ''}`),
+    ``,
+    `🪵 Материали, разкрой, кант и обков: ${fmtEur(baseMat)}`,
+    `🔨 Изработка, сглобяване и монтаж: ${fmtEur(labor)}`,
+    `✅ *ОБЩА ЦЕНА: ${fmtEur(grand)}*`
+  ].filter(Boolean).join('\n');
+
+  navigator.clipboard?.writeText(lines)
+    .then(() => showToast('💜 Офертата е копирана за Viber!'))
+    .catch(() => prompt('Копирай:', lines));
+}
+
+function resetProjectDemo() {
+  if (!confirm('Да заредя ли нов чист проект?')) return;
+  state = defaultState();
+  renderAll();
+  showToast('🔄 Зареден е чист проект');
+}
+
+function exportCutlistCsv() {
+  const thick = Math.max(10, num(state.config.boardThick, 18));
+  const scope = document.getElementById('parts-scope')?.value || 'all';
+  const parts = scope === 'active'
+    ? buildCabinetParts(activeCab(), thick)
+    : [...state.cabinets.flatMap(c => buildCabinetParts(c, thick)), ...getUnassignedCustomParts()];
+
+  const eTxt = (v) => v === 2 ? '2мм' : (v === 1 ? '0.8мм' : 'Не');
+  const rows = [
+    ['Шкаф / Модул', 'Детайл', 'Материал', 'Дебелина (мм)', 'Дължина (мм)', 'Ширина (мм)', 'Брой', 'Кант Д1', 'Кант Д2', 'Кант Ш1', 'Кант Ш2', 'Кант 0.8 (л.м)', 'Кант 2мм (л.м)']
+  ];
+  parts.forEach(p => {
+    const e = p.edge || { l1: 0, l2: 0, w1: 0, w2: 0 };
+    rows.push([
+      p.cabName, p.partName, p.mat === 'hdf' ? 'HDF 3мм' : `ПДЧ ${thick}мм`,
+      p.mat === 'hdf' ? 3 : thick, p.len, p.wid, p.qty,
+      eTxt(e.l1), eTxt(e.l2), eTxt(e.w1), eTxt(e.w2),
+      p.edge1Lm.toFixed(2).replace('.', ','), p.edge2Lm.toFixed(2).replace('.', ',')
+    ]);
+  });
+  const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(';')).join('\r\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `FixCut_Razkroi_${new Date().toISOString().slice(0, 10)}.csv`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  showToast('📊 Свален CSV разкрой');
+}
+
+function exportProjectJson() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `FixCut_Proekt_${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  showToast('💾 Запазен .json проект');
+}
+
+function importProjectJson(evt) {
+  const file = evt.target.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const p = JSON.parse(reader.result);
+      if (!p || !Array.isArray(p.cabinets) || !p.cabinets.length) return alert('Невалиден проект.');
+      state = Object.assign(defaultState(), p);
+      state.activeCabId = state.cabinets[0].id;
+      renderAll();
+      showToast('📂 Зареден проект');
+    } catch (e) {
+      alert('Грешка при зареждане.');
+    }
+  };
+  reader.readAsText(file);
+  evt.target.value = '';
+}
+
+loadState();
+renderAll();
+
+async function refreshPwaApp() {
+  saveState();
+  showToast('🔄 Опресняване...');
+  try {
+    if ('caches' in window) {
+      const keys = await caches.keys();
+      await Promise.all(keys.map(k => caches.delete(k)));
+    }
+    if ('serviceWorker' in navigator) {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(regs.map(r => r.unregister().catch(() => {})));
+    }
+  } catch (e) {}
+  window.location.replace(window.location.origin + window.location.pathname + '?r=' + Date.now());
+}
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js?v=2.1').then(reg => {
+      reg.update().catch(() => {});
+    }).catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
