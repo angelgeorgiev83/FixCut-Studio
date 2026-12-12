@@ -1,52 +1,20 @@
-const CACHE_NAME = 'fixcut-studio-v2.1-cache';
-const ASSETS = [
-  './',
-  './index.html',
-  './manifest.json',
-  './icon-192.png',
-  './icon-512.png'
-];
-
-self.addEventListener('install', event => {
+const CACHE_NAME = 'fixcut-studio-v3.0-cache';
+const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
+self.addEventListener('install', e => {
   self.skipWaiting();
-  event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => Promise.all(
-      ASSETS.map(url =>
-        fetch(new Request(url, { cache: 'no-store' }))
-          .then(res => (res && res.ok ? cache.put(url, res) : null))
-          .catch(() => null)
-      )
-    ))
-  );
+  e.waitUntil(caches.open(CACHE_NAME).then(c => Promise.all(ASSETS.map(u => fetch(new Request(u, {cache:'no-store'})).then(r => r && r.ok ? c.put(u, r) : null).catch(() => null)))));
 });
-
-self.addEventListener('activate', event => {
-  event.waitUntil(
-    caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
-
-self.addEventListener('fetch', event => {
-  const req = event.request;
+self.addEventListener('fetch', e => {
+  const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-  const isNav = req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('/index.html');
-  if (isNav) {
-    event.respondWith(
-      fetch(req.url, { cache: 'no-store' })
-        .then(res => {
-          if (res && res.ok) {
-            const clone = res.clone();
-            caches.open(CACHE_NAME).then(c => c.put('./index.html', clone));
-          }
-          return res;
-        })
-        .catch(() => caches.match('./index.html').then(r => r || caches.match(req)))
-    );
+  if (req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('/index.html')) {
+    e.respondWith(fetch(req.url, {cache:'no-store'}).then(r => { if (r && r.ok) { const cl = r.clone(); caches.open(CACHE_NAME).then(c => c.put('./index.html', cl)); } return r; }).catch(() => caches.match('./index.html').then(r => r || caches.match(req))));
     return;
   }
-  event.respondWith(caches.match(req).then(cached => cached || fetch(req)));
+  e.respondWith(caches.match(req).then(c => c || fetch(req)));
 });
