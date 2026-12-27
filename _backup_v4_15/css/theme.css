@@ -1,0 +1,67 @@
+/* FixCut Studio v4.0 — CAD дизайн токени (Тъмна и Светла тема) */
+
+:root {
+  --bg: #0b1120;
+  --bg-elev: #111a2e;
+  --surface: #172236;
+  --surface-2: #1f2d45;
+  --surface-hover: #283956;
+  --border: #2c3e5a;
+  --border-strong: #415678;
+  --text: #f1f5f9;
+  --text-dim: #cbd5e1;
+  --muted: #8da0bc;
+  --accent: #f59e0b;
+  --accent-hover: #fbbf24;
+  --accent-fg: #0b1120;
+  --blue: #38bdf8;
+  --blue-bg: #0284c7;
+  --green: #22c55e;
+  --green-bg: #15803d;
+  --red: #ef4444;
+  --red-bg: #dc2626;
+  --purple: #a855f7;
+  --purple-bg: #7c3aed;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --radius: 10px;
+  --radius-sm: 7px;
+  --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+  --font-mono: "Cascadia Code", Consolas, "Courier New", monospace;
+}
+
+body.theme-light {
+  --bg: #eef2f6;
+  --bg-elev: #f8fafc;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --surface-hover: #e2e8f0;
+  --border: #cbd5e1;
+  --border-strong: #94a3b8;
+  --text: #0f172a;
+  --text-dim: #334155;
+  --muted: #64748b;
+  --accent: #d97706;
+  --accent-hover: #b45309;
+  --accent-fg: #ffffff;
+  --blue: #0284c7;
+  --shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }

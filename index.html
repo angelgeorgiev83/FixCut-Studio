@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <title>FixCut Studio v4.0 — 2D/3D Мебелно проектиране, Гилотинен разкрой и Оферти (€)</title>
+  <link rel="stylesheet" href="./css/theme.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-row">
+        <div class="brand">
+          <div class="brand-badge">FC</div>
+          <div style="min-width:0;">
+            <div class="brand-name">FixCut Studio <span class="badge" style="font-size:9.5px;padding:0 5px;">v4.0</span></div>
+            <input type="text" id="top-project-name" class="project-title-input" title="Име на проекта" />
+          </div>
+        </div>
+
+        <div class="tab-group">
+          <button class="main-tab active" data-tab="design">📐 Проектиране</button>
+          <button class="main-tab" data-tab="parts">📋 Детайли и Кант</button>
+          <button class="main-tab" data-tab="nesting">✂️ Разкрой</button>
+          <button class="main-tab" data-tab="quote">💶 Оферта (€)</button>
+          <button class="main-tab" data-tab="legal">📜 Договор</button>
+        </div>
+
+        <div class="top-actions">
+          <button class="btn btn-sm" id="btn-undo" title="Назад (Ctrl+Z)">↶</button>
+          <button class="btn btn-sm" id="btn-redo" title="Напред (Ctrl+Y)">↷</button>
+          <button class="btn btn-sm" id="btn-theme" title="Превключи Тъмна / Светла тема">🌓</button>
+          <button class="btn btn-sm btn-gold" id="btn-open-ai-kitchen" title="Построй всякаква мебел по клиентска снимка или технически чертеж (AI)">✨ AI Мебел по снимка</button>
+
+          <div class="menu-wrap">
+            <button class="btn btn-sm" data-menu-toggle="menu-project">📁 Проект ▾</button>
+            <div class="menu-popover" id="menu-project">
+              <div class="menu-sec-lbl">Управление на проекта</div>
+              <button class="menu-item" id="btn-new-project"><span>🆕 Нов проект</span></button>
+              <button class="menu-item" id="btn-save-project"><span>💾 Запази проект</span></button>
+              <button class="menu-item" id="btn-my-projects"><span>📂 Моите проекти / .JSON</span></button>
+              <div class="menu-sep"></div>
+              <button class="menu-item" id="btn-pwa-refresh"><span>🔄 Опресни кеша (PWA)</span></button>
+            </div>
+          </div>
+
+          <div class="menu-wrap">
+            <button class="btn btn-sm" data-menu-toggle="menu-export">📤 Експорт ▾</button>
+            <div class="menu-popover" id="menu-export">
+              <div class="menu-sec-lbl">Документи и разкрой</div>
+              <button class="menu-item" id="btn-pdf-client"><span>📄 PDF Клиентска оферта (€)</span></button>
+              <button class="menu-item" id="btn-pdf-prod"><span>🏭 PDF Производствен пакет</span></button>
+              <button class="menu-item" id="btn-viber"><span>💜 Копирай оферта за Viber (€)</span></button>
+              <button class="menu-item" id="btn-csv"><span>📊 CSV за разкрой център</span></button>
+              <div class="menu-sep"></div>
+              <button class="menu-item" id="btn-goto-nesting"><span>✂️ Отвори Разкрой и карти</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub-header-bar">
+        <div id="rooms-bar" class="rooms-bar"></div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-xs" id="btn-validator-status" title="Проверка за грешки и колизии преди производство">✅ 0 грешки</button>
+          <div class="live-kpi-pill" id="topbar-kpi"></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="workspace-body">
+      <!-- ТАБ 1: ПРОЕКТИРАНЕ (2D / 3D) -->
+      <section id="tab-design" class="cad-workbench">
+        <!-- Ляв панел: Шкафове | + Шаблони -->
+        <aside class="pane">
+          <div class="left-tabs">
+            <button class="left-tab active" data-lefttab="tree">Шкафове <span id="tree-count" style="opacity:0.75;">(0)</span></button>
+            <button class="left-tab" data-lefttab="templates">+ Добави шкаф</button>
+          </div>
+          <div class="pane-scroll" id="left-pane-tree">
+            <div class="tree-list" id="left-tree"></div>
+            <div style="display:flex;gap:5px;margin-top:10px;padding-top:8px;border-top:1px solid var(--border);">
+              <button class="btn btn-xs" id="btn-quick-add" style="flex:1;">+ Бърз шкаф</button>
+              <button class="btn btn-xs" id="btn-left-ai-kitchen" style="flex:1;">✨ AI Мебел</button>
+            </div>
+          </div>
+          <div class="pane-scroll" id="left-pane-templates" style="display:none;">
+            <input type="text" id="tpl-search" placeholder="🔍 Търси шаблон (мивка, колона...)" style="margin-bottom:8px;font-size:11.5px;" />
+            <div id="left-templates"></div>
+          </div>
+        </aside>
+
+        <!-- Централна 2D / 3D сцена (ЧИСТА, ПРОСТОРНА С ПЛАВАЩИ HUD КОНТРОЛИ) -->
+        <section class="pane viewport-pane">
+          <div class="viewport-toolbar">
+            <div class="toolbar-group" style="flex-wrap:nowrap;">
+              <div class="seg-control">
+                <button class="btn btn-xs" data-scenemode="3d" title="Само 3D студио">3D</button>
+                <button class="btn btn-xs" data-scenemode="2d" title="Само 2D чертеж">2D</button>
+                <button class="btn btn-xs" data-scenemode="split" title="Разделен екран 2D + 3D">2D+3D</button>
+              </div>
+
+              <div class="seg-control">
+                <button class="btn btn-xs btn-toggle-gold active" data-drawtool="select" title="Избор и редакция">🖱️ Избор</button>
+                <button class="btn btn-xs btn-toggle-gold" data-drawtool="move" title="Ръчичка: свободно местене">✋ Мести</button>
+                <button class="btn btn-xs btn-toggle-gold" data-drawtool="draw-cab" title="Начертай шкаф в 2D">✏️ Шкаф</button>
+                <button class="btn btn-xs btn-toggle-gold" data-drawtool="draw-board" title="Начертай плоскост в 2D">📏 Плоскост</button>
+              </div>
+            </div>
+
+            <div class="toolbar-group" style="flex-wrap:nowrap;">
+              <label class="door-slider-wrap" title="Отвори врати и чекмеджета в 3D">
+                <button class="btn btn-xs" id="btn-open-doors" style="padding:1px 3px;background:transparent;border:0;" title="Отвори / затвори врати и чекмеджета">🚪</button>
+                <input type="range" id="slider-open-doors" min="0" max="100" value="0" />
+              </label>
+
+              <label class="door-slider-wrap" title="Разглобен изглед (Exploded View — до 120 мм)">
+                <span style="font-size:11px;">💥</span>
+                <input type="range" id="slider-explode" min="0" max="100" value="0" />
+                <span id="lbl-explode-pct" style="font-size:9.5px;font-weight:700;color:var(--muted);min-width:20px;">0%</span>
+              </label>
+
+              <button class="btn btn-xs" id="btn-align-symmetry" title="Подравни симетрията и вертикалните фуги по всички стени (1 клик, Undo-безопасно)">📐 Симетрия</button>
+              <button class="btn btn-xs btn-purple" id="btn-open-design-studio" title="Студио Цвят и дизайн — 8 готови палитри с 1 клик + 3 AI предложения (без промяна на размерите)">🎨 Дизайн</button>
+
+              <div class="menu-wrap">
+                <button class="btn btn-xs" data-menu-toggle="menu-studio-tools" title="Инструменти, подредба, плот и врати">⚙️ Още ▾</button>
+                <div class="menu-popover" id="menu-studio-tools" style="min-width:265px;">
+                  <div class="menu-sec-lbl">Кухня и подредба</div>
+                  <button class="menu-item" id="btn-align-symmetry-menu"><span>📐 Подравни симетрията (1 клик)</span></button>
+                  <button class="menu-item" id="btn-fix-kitchen-now"><span>🪄 Поправи врати и ъгли</span></button>
+                  <button class="menu-item" id="btn-auto-arrange"><span>📐 Подреди шкафовете</span></button>
+                  <button class="menu-item" id="btn-open-worktop-modal"><span>🪵 Общ плот и Гръб</span></button>
+                  <button class="menu-item danger" id="btn-delete-selected"><span>🗑️ Изтрий избрания (Del)</span></button>
+
+                  <div class="menu-sep"></div>
+                  <div class="menu-sec-lbl">Вратички (избран / всички горни)</div>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:3px 6px;">
+                    <button class="btn btn-xs btn-toggle-gold" data-quick-doororient="vertical">║ Вертикални</button>
+                    <button class="btn btn-xs btn-toggle-gold" data-quick-doororient="horizontal">═ Хоризонтални</button>
+                    <button class="btn btn-xs" data-bulk-wall-doors="vertical">⬆️ Всички: ║</button>
+                    <button class="btn btn-xs" data-bulk-wall-doors="horizontal">⬆️ Всички: ═</button>
+                  </div>
+                  <div class="menu-sec-lbl">Кант врати — само избрания шкаф</div>
+                  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;padding:3px 6px;">
+                    <button class="btn btn-xs btn-toggle-gold" data-quick-doorstyle="overlay">Закрит</button>
+                    <button class="btn btn-xs btn-toggle-gold" data-quick-doorstyle="half_overlay">Полуоткр.</button>
+                    <button class="btn btn-xs btn-toggle-gold" data-quick-doorstyle="inset">Открит</button>
+                  </div>
+                  <div class="menu-sec-lbl">Кант врати — ВСИЧКИ вратички в стаята</div>
+                  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;padding:3px 6px;">
+                    <button class="btn btn-xs" data-bulk-doorstyle="overlay" title="Задай ЗАКРИТ кант (външни врати → Прави панти) на всички шкафове в стаята">Всички: Закрит</button>
+                    <button class="btn btn-xs" data-bulk-doorstyle="half_overlay" title="Задай ПОЛУОТКРИТ кант (Полукриви панти) на всички шкафове в стаята">Всички: Полу.</button>
+                    <button class="btn btn-xs" data-bulk-doorstyle="inset" title="Задай ОТКРИТ кант (вътрешни врати → Криви панти) на всички шкафове в стаята">Всички: Открит</button>
+                  </div>
+                  <div class="menu-sec-lbl">Дръжки — ВСИЧКИ шкафове в стаята</div>
+                  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;padding:3px 6px;">
+                    <button class="btn btn-xs" data-bulk-handles="vertical" title="Вертикални дръжки за всички шкафове в стаята">║ Верт.</button>
+                    <button class="btn btn-xs" data-bulk-handles="horizontal" title="Хоризонтални дръжки за всички шкафове в стаята">═ Хориз.</button>
+                    <button class="btn btn-xs" data-bulk-handles="none" title="Без дръжки (Push-to-open / TIP-ON) за всички шкафове">🚫 Без</button>
+                  </div>
+
+                  <div class="menu-sec-lbl">Усвояване на Г-ъгъла (без загуба на място)</div>
+                  <div style="padding:3px 6px;display:flex;flex-direction:column;gap:4px;">
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;">
+                      <button class="btn btn-xs" data-set-corner="upper:A" title="Последният горен шкаф на Стена А усвоява горния ъгъл (без мъртва кутия)">Горен ъгъл → Стена А</button>
+                      <button class="btn btn-xs" data-set-corner="upper:B" title="Първият горен шкаф на Стена Б усвоява горния ъгъл (без мъртва кутия)">Горен ъгъл → Стена Б</button>
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;">
+                      <button class="btn btn-xs" data-set-corner="lower:A" title="Ъгловият долен шкаф принадлежи на Стена А">Долен ъгъл → Стена А</button>
+                      <button class="btn btn-xs" data-set-corner="lower:B" title="Ъгловият долен шкаф принадлежи на Стена Б">Долен ъгъл → Стена Б</button>
+                    </div>
+                  </div>
+
+                  <div class="menu-sep"></div>
+                  <div class="menu-sec-lbl">3D Разглобяване и 2D опции</div>
+                  <div style="padding:3px 6px;display:flex;flex-direction:column;gap:5px;">
+                    <select id="sel-explode-scope" style="font-size:11.5px;">
+                      <option value="all">Разглобен: Всички шкафове</option>
+                      <option value="selected">Разглобен: Само избрания шкаф</option>
+                    </select>
+                    <button class="btn btn-xs" id="btn-play-assembly" style="width:100%;">🧩 Анимирано сглобяване</button>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;">
+                      <button class="btn btn-xs btn-toggle" id="btn-toggle-snap">🧲 Snap</button>
+                      <button class="btn btn-xs btn-toggle" id="btn-toggle-dims">📏 Коти</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Бърза лента за Свободен чертеж (само при избран custom модул) -->
+          <div id="free-draw-bar" style="display:none; padding:5px 9px; background:rgba(167,139,250,0.12); border-bottom:1px solid var(--border); align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;">
+            <span style="font-size:11.5px; font-weight:700; color:var(--purple);">✏️ Свободен чертеж:</span>
+            <div class="toolbar-group">
+              <button class="btn btn-xs btn-gold" id="btn-fp-box">🧱 Кутия (4 пл.)</button>
+              <button class="btn btn-xs" id="btn-fp-vert">+ Страница</button>
+              <button class="btn btn-xs" id="btn-fp-horiz">+ Рафт / Дъно</button>
+              <button class="btn btn-xs" id="btn-fp-face">+ Врата / Бленда</button>
+            </div>
+          </div>
+
+          <!-- Дискретен банер след AI генериране по снимка -->
+          <div id="ai-draft-banner" class="ai-draft-banner" style="display:none;flex-direction:column;align-items:stretch;gap:5px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <span id="ai-draft-banner-text">🤖 <strong>AI чернова по снимка / чертеж</strong> — проверете точните мм, модули и детайли преди разкрой.</span>
+              <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
+                <button class="btn btn-xs btn-purple" id="btn-ai-banner-selfcheck" title="Заснема 3D екрана, сравнява го с оригиналната снимка през Gemini Vision и поправя разликите">🔍 Сравни и доизкусури с AI</button>
+                <button class="btn btn-xs" id="btn-ai-banner-design" title="Отвори Студио Цвят и дизайн (8 палитри + 3 AI предложения)">🎨 Цвят и дизайн</button>
+                <button class="btn btn-xs btn-green" id="btn-ai-undo-fix" style="display:none;" title="Върни състоянието преди последната AI поправка">↩ Върни преди AI поправка</button>
+                <button class="btn btn-xs btn-blue" id="btn-ai-banner-reopen" title="Качи отново снимка или чертеж за повторен AI анализ">📷 Нова снимка</button>
+                <button class="btn btn-xs btn-gold" id="btn-ai-banner-fix">🪄 Поправи врати и ъгли</button>
+                <button class="btn btn-xs" id="btn-dismiss-ai-banner">✕</button>
+              </div>
+            </div>
+            <div id="ai-contradiction-banner" style="display:none;font-size:11.5px;padding:5px 8px;border-radius:6px;background:rgba(245,158,11,0.16);border:1px solid rgba(245,158,11,0.55);color:var(--accent);font-weight:700;"></div>
+            <div id="ai-selfcheck-fixes-bar" style="display:none;font-size:11.5px;padding:5px 8px;border-radius:6px;background:rgba(34,197,94,0.12);border:1px solid rgba(34,197,94,0.35);color:var(--text);"></div>
+          </div>
+
+          <div class="viewport-stage mode-split" id="viewport-stage">
+            <div class="stage-box stage-2d">
+              <canvas id="cad2d-canvas"></canvas>
+              <div class="stage-overlay-top-left">
+                <button class="hud-pill" data-view2d="wall">Стена</button>
+                <button class="hud-pill" data-view2d="front">Отпред</button>
+                <button class="hud-pill" data-view2d="top">Отгоре</button>
+                <button class="hud-pill" data-view2d="side">Разрез</button>
+                <button class="hud-pill" id="btn-2d-fit" title="Вмести чертежа">⊡</button>
+              </div>
+              <div class="stage-overlay-top">
+                <button class="hud-pill" id="btn-2d-zin">+</button>
+                <button class="hud-pill" id="btn-2d-zout">−</button>
+              </div>
+              <div class="stage-overlay-bottom" id="hud-2d-status" style="display:none;"></div>
+            </div>
+
+            <div class="stage-box stage-3d" id="stage-3d">
+              <input type="file" id="ref-photo-quick-input" accept="image/*" style="display:none;" />
+
+              <!-- 50/50 Разделен екран: ляв панел с оригиналната снимка на клиента -->
+              <div class="ref-photo-split-pane" id="ref-photo-split-pane" style="display:none;">
+                <div class="ref-photo-bar">
+                  <span style="font-weight:700;font-size:11.5px;">🖼️ Оригинална снимка (клик за Zoom)</span>
+                  <div style="display:flex;gap:4px;align-items:center;">
+                    <button class="btn btn-xs" id="btn-ref-zoom-toggle" title="Увеличи / Намали снимката">🔍 2×</button>
+                    <button class="btn btn-xs" id="btn-ref-mode-pip" title="Превключи в мини-прозорец (PiP)">🪟 Мини</button>
+                    <button class="btn btn-xs" id="btn-ref-replace-split" title="Качи друга референтна снимка">🔄</button>
+                    <button class="btn btn-xs" id="btn-ref-close-split" title="Затвори сравнението">✕</button>
+                  </div>
+                </div>
+                <div class="ref-photo-split-wrap" id="ref-photo-split-wrap">
+                  <img id="ref-photo-split-img" alt="Оригинална снимка на клиента" />
+                </div>
+              </div>
+
+              <!-- 3D WebGL сцена + HUD контроли + плаващ мини-прозорец (PiP) -->
+              <div class="stage-3d-canvas-wrap" id="stage-3d-canvas-wrap">
+                <div id="cad3d-container" style="width:100%;height:100%;"></div>
+                <div class="stage-overlay-top-left">
+                  <span class="hud-hint">Въртене: ляв бутон • Местене: десен • Zoom: скрол</span>
+                </div>
+                <div class="stage-overlay-top">
+                  <button class="hud-pill" data-cam3d="client" title="Студиен фронтално-перспективен изглед на височината на човешко око">📷 Клиент</button>
+                  <button class="hud-pill" data-cam3d="iso">Изо</button>
+                  <button class="hud-pill" data-cam3d="front">Отпред</button>
+                  <button class="hud-pill" data-cam3d="back">Отзад</button>
+                  <button class="hud-pill" data-cam3d="top">Отгоре</button>
+                  <button class="hud-pill" data-cam3d="side">Отстрани</button>
+                  <button class="hud-pill" id="btn-snap-3d" title="Запази 3D снимка (PNG)">📸</button>
+                </div>
+                <div class="stage-overlay-bottom-left">
+                  <label class="hud-pill" title="Показва 1:1 номера (#1, #2...) върху детайлите в 3D">
+                    <input type="checkbox" id="chk-part-numbers-3d" style="width:auto;margin:0;accent-color:var(--accent);" />
+                    <span>#️⃣ Номера</span>
+                  </label>
+                  <button class="hud-pill" id="btn-toggle-hide-doors" title="Скрий / покажи вратичките на избрания шкаф">🙈 Без врати</button>
+                  <button class="hud-pill" id="btn-toggle-xray" title="Рентген изглед">🦴 Рентген</button>
+                  <button class="hud-pill" id="btn-toggle-photo-compare" title="Покажи оригиналната снимка до 3D (Мини PiP или 50/50 разделен екран)">🖼️ Снимка за сравнение</button>
+                  <button class="hud-pill" id="btn-ai-selfcheck-hud" title="Заснема текущия 3D екран, сравнява го със снимката чрез Gemini Vision и поправя разликите">🔍 Сравни с AI</button>
+                </div>
+                <div class="stage-overlay-bottom" id="hud-3d-inspect" style="display:none;"></div>
+
+                <!-- Плаващ мини-прозорец (PiP) за сравнение на живо -->
+                <div class="ref-photo-pip" id="ref-photo-pip" style="display:none;">
+                  <div class="ref-photo-bar">
+                    <span style="font-weight:700;font-size:11px;">🖼️ Оригинал</span>
+                    <div style="display:flex;gap:3px;align-items:center;">
+                      <input type="range" id="ref-pip-opacity" min="30" max="100" value="95" title="Прозрачност" style="width:48px;accent-color:var(--accent);" />
+                      <button class="btn btn-xs" id="btn-ref-mode-split" title="Раздели екрана 50/50 (Снимка | 3D)">◫ 50/50</button>
+                      <button class="btn btn-xs" id="btn-ref-pip-size" title="Уголеми / Намали мини-прозореца">⤢</button>
+                      <button class="btn btn-xs" id="btn-ref-replace-pip" title="Смени снимката">🔄</button>
+                      <button class="btn btn-xs" id="btn-ref-close-pip" title="Затвори">✕</button>
+                    </div>
+                  </div>
+                  <div class="ref-photo-pip-body">
+                    <img id="ref-photo-pip-img" alt="Мини преглед на снимката" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Десен панел: Инспектор -->
+        <aside class="pane">
+          <div class="insp-tabs">
+            <button class="insp-tab active" data-insptab="cabinet">Шкаф</button>
+            <button class="insp-tab" data-insptab="part">Детайл</button>
+            <button class="insp-tab" data-insptab="room">Стая</button>
+            <button class="insp-tab" data-insptab="engineering">Стандарти</button>
+          </div>
+          <div class="pane-scroll" id="inspector-body"></div>
+        </aside>
+      </section>
+
+      <!-- ТАБ 2: ДЕТАЙЛИ И КАНТ -->
+      <section id="tab-parts" class="page-wrap" style="display:none;"></section>
+
+      <!-- ТАБ 3: РАЗКРОЙ -->
+      <section id="tab-nesting" class="page-wrap" style="display:none;"></section>
+
+      <!-- ТАБ 4: ОБКОВ И ОФЕРТА (€) -->
+      <section id="tab-quote" class="page-wrap" style="display:none;"></section>
+
+      <!-- ТАБ 5: ДОГОВОР, АНЕКС И ПРОТОКОЛ -->
+      <section id="tab-legal" class="page-wrap" style="display:none;"></section>
+    </main>
+  </div>
+
+  <!-- Модал: Нов проект -->
+  <div id="new-project-modal" class="modal-backdrop" style="display:none;">
+    <div class="modal-card" style="max-width:520px;">
+      <div class="card-hdr">
+        <h2>🆕 Нов мебелен проект</h2>
+        <button class="btn btn-xs" id="btn-close-new-proj">✕ Затвори</button>
+      </div>
+      <div class="grid-2" style="margin-bottom:9px;">
+        <label class="field">Име на проекта
+          <input type="text" id="np-name" placeholder="напр. Кухня ап. 14 / Гардероб спалня" value="Нов проект" />
+        </label>
+        <label class="field">Клиент (по избор)
+          <input type="text" id="np-client" placeholder="Име на клиента" />
+        </label>
+      </div>
+      <div class="grid-2" style="margin-bottom:12px;">
+        <label class="field">Ширина на стената / нишата (мм)
+          <input type="number" id="np-room-w" min="600" max="12000" step="50" value="3200" />
+        </label>
+        <label class="field">Височина до тавана (мм)
+          <input type="number" id="np-room-h" min="800" max="4500" step="50" value="2600" />
+        </label>
+      </div>
+      <div style="font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:6px;">Как искаш да започнеш?</div>
+      <div style="display:flex;flex-direction:column;gap:7px;">
+        <button class="btn btn-gold" style="justify-content:flex-start;padding:10px 12px;" data-start-project="blank">
+          ✏️ <strong>Празна стена — чертая шкафове с мишката или шаблони</strong>
+        </button>
+        <button class="btn btn-purple" style="justify-content:flex-start;padding:10px 12px;" data-start-project="free_draw">
+          📏 <strong>Свободен чертеж — чертая плоскост по плоскост (детайл по детайл)</strong>
+        </button>
+        <button class="btn" style="justify-content:flex-start;padding:10px 12px;" data-start-project="demo_kitchen">
+          🗄️ <strong>Примерна кухня (3 готови модула за бързо редактиране)</strong>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модал: Моите запазени проекти -->
+  <div id="projects-modal" class="modal-backdrop" style="display:none;">
+    <div class="modal-card" style="max-width:680px;">
+      <div class="card-hdr">
+        <h2>📁 Моите запазени проекти</h2>
+        <div class="toolbar-group">
+          <button class="btn btn-xs btn-green" id="btn-modal-save-now">💾 Запази текущия</button>
+          <button class="btn btn-xs btn-blue" id="btn-modal-export-json">⬇️ Изтегли .JSON файл</button>
+          <label class="btn btn-xs" style="cursor:pointer;">
+            📂 Зареди .JSON файл
+            <input type="file" id="input-json-open" accept=".json" style="display:none;" />
+          </label>
+          <button class="btn btn-xs" id="btn-close-projects">✕ Затвори</button>
+        </div>
+      </div>
+      <div id="projects-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Модал: Нова стая / помещение -->
+  <div id="add-room-modal" class="modal-backdrop" style="display:none;">
+    <div class="modal-card" style="max-width:480px;">
+      <div class="card-hdr">
+        <h2>🏠 Добави нова стая / помещение</h2>
+        <button class="btn btn-xs" id="btn-close-add-room">✕ Затвори</button>
+      </div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:9px;">
+        <button class="btn btn-xs" data-room-preset="Хол" data-rw="3800" data-rh="2600">🛋️ Хол</button>
+        <button class="btn btn-xs" data-room-preset="Спалня" data-rw="3200" data-rh="2600">🛏️ Спалня</button>
+        <button class="btn btn-xs" data-room-preset="Коридор / Антре" data-rw="2400" data-rh="2600">🚪 Коридор</button>
+        <button class="btn btn-xs" data-room-preset="Кухня" data-rw="3200" data-rh="2600">🍳 Кухня</button>
+        <button class="btn btn-xs" data-room-preset="Детска стая" data-rw="3000" data-rh="2600">🧸 Детска</button>
+        <button class="btn btn-xs" data-room-preset="Баня" data-rw="1800" data-rh="2500">🚿 Баня</button>
+      </div>
+      <label class="field" style="margin-bottom:8px;">Име на помещението
+        <input type="text" id="ar-name" value="Хол" placeholder="напр. Хол, Коридор, Спалня..." />
+      </label>
+      <div class="grid-3" style="margin-bottom:12px;">
+        <label class="field">Ширина стена (мм)<input type="number" id="ar-w" min="600" max="12000" step="50" value="3600" /></label>
+        <label class="field">Височина (мм)<input type="number" id="ar-h" min="800" max="4500" step="50" value="2600" /></label>
+        <label class="field">Дълбочина (мм)<input type="number" id="ar-d" min="800" max="8000" step="50" value="2600" /></label>
+      </div>
+      <button class="btn btn-gold" style="width:100%;" id="btn-confirm-add-room">+ Създай стаята</button>
+    </div>
+  </div>
+
+  <!-- Модал: Общ кухненски плот и Кухненски гръб -->
+  <div id="worktop-modal" class="modal-backdrop" style="display:none;">
+    <div class="modal-card" style="max-width:560px;">
+      <div class="card-hdr">
+        <h2>🪵 Общ кухненски плот и Кухненски гръб</h2>
+        <button class="btn btn-xs" id="btn-close-worktop">✕ Затвори</button>
+      </div>
+      <div id="worktop-modal-body"></div>
+    </div>
+  </div>
+
+  <div id="validator-modal" class="modal-backdrop" style="display:none;">
+    <div class="modal-card">
+      <div class="card-hdr">
+        <h2>🛡️ Проверка за грешки преди производство</h2>
+        <button class="btn btn-xs" id="btn-close-validator">✕ Затвори</button>
+      </div>
+      <div id="validator-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Модал: Универсален AI Конструктор по снимка или чертеж -->
+  <div id="ai-kitchen-modal" class="modal-backdrop" style="display:none;">
+    <div class="modal-card" style="max-width:880px;max-height:92vh;overflow-y:auto;">
+      <div class="card-hdr">
+        <h2>✨ AI Мебел по снимка или чертеж — Универсален конструктор</h2>
+        <button class="btn btn-xs" id="btn-close-ai-kitchen">✕ Затвори</button>
+      </div>
+
+      <div class="grid-2" style="gap:12px;margin-bottom:12px;align-items:start;">
+        <!-- Ляво: Снимка или чертеж от клиента -->
+        <div>
+          <div class="sec-title" style="margin-top:0;padding-top:0;border-top:0;">1. Снимка, скица или технически чертеж</div>
+          <div id="ai-dropzone" class="ai-dropzone">
+            <input type="file" id="ai-photo-input" accept="image/*" style="display:none;" />
+            <div id="ai-dropzone-empty">
+              <div style="font-size:28px;margin-bottom:4px;">📷</div>
+              <div style="font-weight:700;font-size:12.5px;">Провлачи снимка / чертеж тук или кликни за избор</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:2px;">Реална снимка, суров МДФ в монтаж, 2D/3D скица или чертеж с коти (мм/см/м/инчове)</div>
+            </div>
+            <div id="ai-photo-preview-wrap" style="display:none;width:100%;">
+              <img id="ai-photo-preview" alt="Преглед на мебелта" style="max-height:190px;max-width:100%;border-radius:8px;object-fit:contain;display:block;margin:0 auto;" />
+              <div style="display:flex;justify-content:center;gap:6px;margin-top:6px;">
+                <button class="btn btn-xs" id="btn-ai-change-photo" type="button">🔄 Смени снимката</button>
+                <button class="btn btn-xs btn-red" id="btn-ai-clear-photo" type="button">✕ Премахни</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Дясно: Конфигурация и габаритни размери -->
+        <div>
+          <div class="sec-title" style="margin-top:0;padding-top:0;border-top:0;">2. Тип мебел и габаритни размери (мм)</div>
+          <div class="grid-2" style="margin-bottom:7px;">
+            <label class="field">Конфигурация / Тип мебел
+              <select id="ai-layout">
+                <option value="auto" selected>✨ Авто (разпознай сам от снимката или чертежа)</option>
+                <optgroup label="🍳 Кухни">
+                  <option value="straight">Права кухня (Стена А)</option>
+                  <option value="l_shape">Г-образна кухня (Стена А + Крило Б)</option>
+                  <option value="u_shape">П-образна кухня (Стена А + Б + В)</option>
+                  <option value="island">Кухня с остров</option>
+                  <option value="l_island">Г-образна кухня с остров</option>
+                </optgroup>
+                <optgroup label="🚪 Гардероби и дрешници">
+                  <option value="wardrobe_classic">Класически гардероб (с врати)</option>
+                  <option value="wardrobe_ceiling">Гардероб до тавана с антресол</option>
+                  <option value="wardrobe_open">Отворен гардероб / Вътрешно разпределение</option>
+                  <option value="wardrobe_bridge">Гардероб с надстройка (мост) над врата</option>
+                  <option value="wardrobe_niche_vanity">Комбиниран гардероб с ниша / вградена тоалетка</option>
+                </optgroup>
+                <optgroup label="🛋️ Холни и ТВ секции">
+                  <option value="tv_straight">Права ТВ секция</option>
+                  <option value="tv_slats">ТВ секция с декоративни ламелни панели</option>
+                  <option value="tv_oval">Овална / заоблена дизайнерска ТВ секция</option>
+                </optgroup>
+                <optgroup label="✨ Други мебели">
+                  <option value="dresser">Скрин / Комод</option>
+                  <option value="vanity">Тоалетка с огледало и съхранение</option>
+                  <option value="desk">Бюро с надстройка / етажерка</option>
+                  <option value="hallway_custom">Шкаф за антре / Комбинирана мебел по поръчка</option>
+                </optgroup>
+              </select>
+            </label>
+            <label class="field">Ширина / Стена А (мм)
+              <input type="number" id="ai-wall-a" min="600" max="12000" step="50" value="3200" />
+            </label>
+          </div>
+          <div style="margin-bottom:7px;">
+            <label class="chk" style="font-size:11px;" title="Ако е изключено, програмата автоматично чете и конвертира общите коти от чертежа (см/м/инчове → мм).">
+              <input type="checkbox" id="ai-lock-dims" />
+              🔒 Заключи въведените мм (игнорирай общите коти от чертежа и мащабирай в моите размери)
+            </label>
+          </div>
+          <div class="grid-2" id="ai-wings-row" style="display:grid;margin-bottom:7px;">
+            <label class="field" id="ai-wall-b-wrap">Дясно крило — Стена Б (мм)
+              <input type="number" id="ai-wall-b" min="800" max="8000" step="50" value="2400" />
+            </label>
+            <label class="field" id="ai-wall-c-wrap">Ляво крило — Стена В (мм)
+              <input type="number" id="ai-wall-c" min="800" max="8000" step="50" value="2400" />
+            </label>
+          </div>
+          <div class="grid-3" id="ai-island-row" style="display:none;margin-bottom:7px;">
+            <label class="field">Дължина остров (мм)
+              <input type="number" id="ai-island-len" min="800" max="4500" step="50" value="1800" />
+            </label>
+            <label class="field">Дълбочина плот остров (мм)
+              <input type="number" id="ai-island-depth" min="560" max="1300" step="20" value="900" />
+            </label>
+            <label class="field">Проход до кухнята (мм)
+              <input type="number" id="ai-island-aisle" min="850" max="2000" step="50" value="1100" />
+            </label>
+          </div>
+          <div class="grid-3" style="margin-bottom:7px;">
+            <label class="field">Височина таван (мм)
+              <input type="number" id="ai-ceiling-h" min="1200" max="4200" step="50" value="2600" />
+            </label>
+            <label class="field">Дълбочина (мм)
+              <input type="number" id="ai-base-depth" min="250" max="800" step="10" value="560" />
+            </label>
+            <label class="field" id="ai-upper-doors-wrap">Врати горен ред
+              <select id="ai-upper-doors">
+                <option value="auto">Авто (по снимката)</option>
+                <option value="vertical">║ Всички вертикални</option>
+                <option value="horizontal">═ Всички хоризонтални</option>
+              </select>
+            </label>
+          </div>
+          <label class="field">Бележки (овални ъгли, ламели, огледало, уреди, особености)
+            <textarea id="ai-notes" rows="3" placeholder="напр. 65&quot; телевизор в центъра, ламели отляво, заоблени ъгли R120, LED подсветка, без дръжки..."></textarea>
+          </label>
+        </div>
+      </div>
+
+      <!-- Режим А и Режим Б -->
+      <div class="grid-2" style="gap:12px;align-items:start;">
+        <!-- РЕЖИМ А: Gemini Vision API -->
+        <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:11px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;">
+            <strong style="font-size:12.5px;color:var(--accent);">⚡ Режим А — Автоматично (Gemini Vision API)</strong>
+            <span class="badge badge-muted">Локален ключ</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:8px;">
+            <label class="field">Gemini API ключ (само в браузъра)
+              <input type="password" id="ai-api-key" placeholder="AIza..." autocomplete="off" />
+            </label>
+            <div class="field">
+              <span>Точност на разпознаване</span>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;" id="ai-accuracy-toggle">
+                <button type="button" class="btn btn-xs" id="btn-ai-acc-fast" data-ai-accuracy="fast" style="justify-content:center;" title="По-бърз и икономичен анализ (gemini-3.5-flash-lite)">
+                  ⚡ Бърз (flash-lite)
+                </button>
+                <button type="button" class="btn btn-xs btn-blue" id="btn-ai-acc-high" data-ai-accuracy="high" style="justify-content:center;" title="Максимална точност на уреди, вратички и ниша (gemini-3.8-flash)">
+                  🎯 Висока точност (flash)
+                </button>
+              </div>
+            </div>
+            <div class="field">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                <span>Модел</span>
+                <button type="button" class="btn btn-xs" id="btn-ai-refresh-models" title="Извикай Google ListModels API и зареди само стандартните Gemini Flash/Pro модели">
+                  🔄 Обнови моделите
+                </button>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;">
+                <input type="text" id="ai-api-model" list="ai-models-list" value="gemini-3.8-flash" placeholder="gemini-3.8-flash" title="Въведи или избери Gemini модел" />
+                <select id="ai-api-model-select" title="Падащо меню с наличните Gemini Flash/Pro модели"></select>
+              </div>
+              <datalist id="ai-models-list"></datalist>
+            </div>
+          </div>
+          <button class="btn btn-gold" id="btn-ai-run-api" style="width:100%;justify-content:center;padding:8px;">
+            ✨ Конструирай мебелта (1 клик)
+          </button>
+          <div style="font-size:10.5px;color:var(--muted);margin-top:6px;">
+            Смалява снимката до 1024 px (JPEG 85%), пробва автоматично отново при натоварен сървър (503/429) и прехвърля към резервен модел при нужда.
+          </div>
+        </div>
+
+        <!-- РЕЖИМ Б: Без API ключ (Готов промпт + JSON) -->
+        <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:11px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;">
+            <strong style="font-size:12.5px;color:var(--blue);">💬 Режим Б — Без API ключ (Чат промпт + JSON)</strong>
+            <span class="badge badge-blue">Безплатно</span>
+          </div>
+          <button class="btn btn-blue" id="btn-ai-copy-prompt" style="width:100%;justify-content:center;margin-bottom:7px;">
+            📋 Копирай AI задание за чат (Gemini / ChatGPT)
+          </button>
+          <label class="field" style="margin-bottom:7px;">Постави върнатия JSON тук:
+            <textarea id="ai-json-input" rows="5" placeholder='Постави JSON от Gemini / ChatGPT тук, напр. { "projectName": "...", "modules": [ ... ] }'></textarea>
+          </label>
+          <button class="btn btn-green" id="btn-ai-build-json" style="width:100%;justify-content:center;padding:8px;">
+            🏗️ Построй от JSON (с авто-напасване в мм)
+          </button>
+        </div>
+      </div>
+
+      <div id="ai-modal-status" style="margin-top:10px;font-size:12px;"></div>
+    </div>
+  </div>
+
+  <!-- Модал: Студио „Цвят и дизайн“ (8 палитри + 3 AI предложения) -->
+  <div id="design-studio-modal" class="modal-backdrop" style="display:none;">
+    <div class="modal-card" style="max-width:860px;max-height:92vh;overflow-y:auto;">
+      <div class="card-hdr">
+        <h2>🎨 Студио „Цвят и дизайн“ (без промяна на размерите)</h2>
+        <div class="toolbar-group">
+          <button class="btn btn-xs btn-green" id="btn-design-undo" title="Върни предишната цветова схема (Undo)">↩ Върни (Undo)</button>
+          <button class="btn btn-xs" id="btn-close-design-studio">✕ Затвори</button>
+        </div>
+      </div>
+      <div style="font-size:11.5px;color:var(--muted);margin-bottom:10px;">
+        Сменя цветове, финиш (мат/гланц/оребрен), ламели, дръжки и LED подсветка директно в 3D и в офертата (€), като запазва 100% от размерите и позициите.
+      </div>
+
+      <div class="sec-title" style="margin-top:0;padding-top:0;border-top:0;">8 готови дизайнерски палитри (1 клик)</div>
+      <div id="design-palettes-grid" class="design-palettes-grid"></div>
+
+      <div style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--border);">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <div>
+            <strong style="font-size:13px;color:var(--purple);">✨ AI Интериорен дизайнер</strong>
+            <div style="font-size:11px;color:var(--muted);">Анализира текущата 3D сцена (и клиентската снимка, ако има) и предлага 3 стила с 1-клик прилагане</div>
+          </div>
+          <button class="btn btn-purple" id="btn-design-ai-suggest">✨ Предложи 3 дизайн идеи с AI</button>
+        </div>
+        <div id="design-ai-status" style="font-size:12px;margin-bottom:8px;"></div>
+        <div id="design-ai-ideas-list" class="design-ai-ideas-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

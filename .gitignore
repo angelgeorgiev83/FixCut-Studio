@@ -1,0 +1,16 @@
+# Environment & secrets
+.env
+.env.*
+
+# Dependencies
+node_modules/
+
+# Temporary screenshots, logs & OS artifacts
+*.log
+*.tmp
+*.bak
+screenshots/
+tmp/
+.DS_Store
+Thumbs.db
+desktop.ini
